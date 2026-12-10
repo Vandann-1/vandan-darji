@@ -65,7 +65,7 @@ export default function ServicesPage() {
             href="/contact"
             className="inline-flex shrink-0 items-center gap-2 border border-[#171717] bg-[#70A0F5] px-6 py-3.5 text-sm font-semibold text-[#171717] transition-colors hover:bg-[#DBEAFE]"
           >
-            <span>Get a project estimate in 24h</span>
+            <span>Get a project estimate within 24 hours</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>

@@ -1,9 +1,9 @@
-import { ArrowUpRight, CheckCircle2, CalendarClock } from "lucide-react";
+import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { experienceData } from "@/data/experience";
 import { MotionReveal } from "./MotionReveal";
 
 export function Experience() {
-  const { featured, additional } = experienceData;
+  const { featured } = experienceData;
 
   return (
     <section
@@ -27,9 +27,9 @@ export function Experience() {
           </div>
         </MotionReveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="mt-10">
           {/* Featured Leadership Block: V2 Labs Global */}
-          <MotionReveal className="lg:col-span-7">
+          <MotionReveal>
             <article className="h-full border border-[#171717] bg-[#FFFFFF] p-7 sm:p-10 flex flex-col justify-between">
               <div className="space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E4E2] pb-5">
@@ -85,64 +85,6 @@ export function Experience() {
                 </div>
               )}
             </article>
-          </MotionReveal>
-
-          {/* Additional Experience Column: WebProarts Internship */}
-          <MotionReveal className="lg:col-span-5" delay={0.08}>
-            <div className="flex h-full flex-col gap-6">
-              {additional.map((entry) => (
-                <article
-                  key={entry.id}
-                  className="flex-1 border border-[#E4E4E2] bg-[#FFFFFF] p-7 sm:p-8 flex flex-col justify-between"
-                >
-                  <div className="space-y-5">
-                    <div className="flex items-start justify-between gap-3 border-b border-[#E4E4E2] pb-4">
-                      <div>
-                        <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#666666]">
-                          {entry.locationOrType}
-                        </p>
-                        <h3 className="mt-1.5 font-heading text-2xl font-bold text-[#171717]">
-                          {entry.organization}
-                        </h3>
-                        <p className="mt-1 text-sm font-semibold text-[#171717]">
-                          {entry.role}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="inline-flex items-center gap-2 border border-[#E4E4E2] bg-[#F4F4F2] px-3 py-1.5 text-xs font-medium text-[#666666]">
-                      <CalendarClock className="h-3.5 w-3.5 text-[#171717]" aria-hidden="true" />
-                      <span>{entry.period}</span>
-                    </div>
-
-                    <p className="text-sm sm:text-base leading-relaxed text-[#666666]">
-                      {entry.description}
-                    </p>
-
-                    <ul className="space-y-2.5 pt-1">
-                      {entry.highlights.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-2.5 text-sm text-[#666666]"
-                        >
-                          <span
-                            className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#70A0F5]"
-                            aria-hidden="true"
-                          />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {entry.footerNote && (
-                    <p className="mt-6 border-t border-[#E4E4E2] pt-4 text-xs text-[#666666]">
-                      {entry.footerNote}
-                    </p>
-                  )}
-                </article>
-              ))}
-            </div>
           </MotionReveal>
         </div>
       </div>

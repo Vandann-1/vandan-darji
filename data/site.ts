@@ -17,14 +17,12 @@ export interface SocialLink {
 const rawSiteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://vandandarji.online";
 const primaryEmail =
-  process.env.NEXT_PUBLIC_CONTACT_EMAIL || "[ADD hello@vandandarji.online]";
+  process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@vandandarji.online";
 const bookingUrl =
-  process.env.NEXT_PUBLIC_BOOKING_URL || "[ADD BOOKING LINK]";
+  process.env.NEXT_PUBLIC_BOOKING_URL || "[ADD CALENDLY/CAL.COM URL]";
 
 export function getContactEmailHref(): string {
-  return primaryEmail.startsWith("[ADD")
-    ? "mailto:vandandarji13@gmail.com"
-    : `mailto:${primaryEmail}`;
+  return `mailto:${primaryEmail}`;
 }
 
 export function getBookingHref(): string {
@@ -40,7 +38,7 @@ export const siteConfig = {
   wordmark: "VANDAN DARJI",
   title: "Vandan Darji | Next.js, Django & AI Full-Stack Developer",
   description:
-    "Full-stack developer (Next.js, Django, AI) helping startups and businesses ship MVPs, e-commerce & AI apps fast. Work directly with the engineer-founder.",
+    "Full-stack developer (Next.js, Django, AI integrations) helping founders and businesses ship MVPs, e-commerce and AI-powered products fast.",
   tagline: "Next.js · Django · AI Integrations",
   brandHeadline: "Ship production software without agency overhead.",
   footerTagline: "Full-stack engineering for founders and growing teams.",
@@ -56,9 +54,10 @@ export const siteConfig = {
   },
   company: {
     name: "V2 Labs Global",
-    roleHero: "Full-Stack Developer · Founder of V2 Labs Global",
-    roleAbout: "Full-stack developer and founder of V2 Labs Global.",
-    roleLeadership: "CEO & Founder",
+    roleHero: "Full-Stack Developer & Founder of V2 Labs Global",
+    roleAbout:
+      "Full-stack developer and founder of V2 Labs Global, the studio I run for larger projects.",
+    roleLeadership: "Founder & Lead Engineer",
     url: "https://v2labsglobal.com",
   },
   instagram: {
@@ -83,7 +82,7 @@ export const siteConfig = {
     { label: "Contact", href: "/contact" },
   ] satisfies NavItem[],
   /**
-   * Editable social & contact configuration.
+   * Configurable social & contact details.
    * Replace empty `href` strings with verified profile URLs.
    */
   socialLinks: [

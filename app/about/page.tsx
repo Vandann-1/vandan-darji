@@ -48,7 +48,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <About showFullLink={false} />
+      <About />
       <Experience />
       <Skills />
     </>

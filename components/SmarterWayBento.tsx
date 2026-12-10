@@ -312,7 +312,7 @@ export function SmarterWayBento() {
                   className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#FFFFFF] px-5 py-3.5 text-sm font-semibold text-[#171717] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
                 >
                   <Zap className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
-                  <span>Get a project estimate in 24h</span>
+                  <span>Get a project estimate within 24 hours</span>
                 </Link>
               </div>
             </div>

@@ -15,26 +15,26 @@ export const faqData = {
   leftColumn: [
     {
       number: "01/",
-      question: "What can I hire you to build?",
+      question: "What services do you offer?",
       answer:
-        "I build startup MVPs, SaaS web apps, custom e-commerce storefronts, internal CRM/ERP tools, and AI integrations (RAG, document Q&A, LLM workflows) using Next.js and Django.",
+        "I build business websites, custom e-commerce storefronts, SaaS platforms, CRM/ERP workflow automation, Flutter mobile apps, and AI-powered applications using Next.js and Django.",
     },
     {
       number: "02/",
-      question: "How does your process & timezone overlap work?",
-      answer: `We start with a 20-minute discovery call and a written scope. I ship weekly milestones with live staging demos, async Loom/Slack updates, and ${siteConfig.availability.timezoneOverlap} overlap for US, UK, EU, UAE, Canada, and Australia teams.`,
+      question: "What does the engagement process look like?",
+      answer: `We start with a free 20-minute call and a written scope, lock in clear milestones, ship weekly builds with demos, and launch smoothly. I work with ${siteConfig.availability.timezoneOverlap} overlap and reply within one business day.`,
     },
     {
       number: "03/",
       question: "What tech stack do you use?",
       answer:
-        "Next.js, React, TypeScript, and Tailwind CSS on the frontend; Python, Django, Django REST Framework, and PostgreSQL/MongoDB on the backend; Flutter for mobile; and LangChain with OpenAI/LLM APIs for AI features.",
+        "Next.js, React, TypeScript, and Tailwind CSS on the frontend; Python, Django, Django REST Framework, PostgreSQL, MySQL, and MongoDB on the backend; Flutter for mobile; and LangChain with LLM APIs for AI integrations.",
     },
     {
       number: "04/",
-      question: "How fast can you ship a project?",
+      question: "How long does a project take?",
       answer:
-        "Marketing sites take 1–2 weeks. Custom web platforms and e-commerce builds take 3–6 weeks. Full SaaS MVPs or AI-integrated apps typically ship in 4–10 weeks, with a clear milestone schedule before we start.",
+        "Landing pages: 1–2 weeks. Full websites: 3–6 weeks. E-commerce: 4–8 weeks. Apps and custom software: 8–16 weeks depending on scope. You get a written milestone schedule on day one.",
     },
   ] satisfies FaqItem[],
   rightColumn: [
@@ -42,18 +42,18 @@ export const faqData = {
       number: "05/",
       question: "Do you offer post-launch support?",
       answer:
-        "Yes. After launch, you can work directly with me or with V2 Labs Global — the studio I run — on a monthly retainer or per-sprint basis for updates, monitoring, and new features.",
+        "Yes. You can continue working directly with me or with V2 Labs Global — the studio I run for larger projects — for ongoing maintenance, performance updates, and new features.",
     },
     {
       number: "06/",
-      question: "How do pricing, contracts, and payments work?",
-      answer: `Projects run on a written contract with fixed-scope, milestone-based billing (starting at [ADD STARTING PRICE RANGE IN USD]) or monthly retainers for ongoing builds. International payments are accepted via ${siteConfig.availability.paymentMethods}.`,
+      question: "How do pricing and payments work?",
+      answer: `Projects run on a written scope with fixed-scope or milestone-based billing, starting from [ADD USD RANGE]. International payments are accepted via ${siteConfig.availability.paymentMethods}.`,
     },
     {
       number: "07/",
-      question: "Who owns the code and IP?",
+      question: "Do we own what you build?",
       answer:
-        "You own 100% of the IP. Upon milestone payment, all source code, Git repositories, design files, and cloud deployment configurations belong exclusively to you.",
+        "Yes. You own 100% of the source code, Git repositories, and deployment configurations after final payment [CONFIRM THIS IS TRUE].",
     },
   ] satisfies FaqItem[],
 };

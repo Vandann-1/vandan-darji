@@ -126,7 +126,8 @@ export function Hero() {
           <div className="mt-10 flex flex-wrap items-center gap-8 md:mt-12 md:gap-12">
             <p className="max-w-[440px] text-base leading-[1.65] text-[#666666] md:text-[19px]">
               Full-stack developer (Next.js, Django, AI integrations) helping
-              founders ship fast — directly with the engineer-founder.
+              founders and businesses ship MVPs, e-commerce and AI-powered
+              products fast.
             </p>
 
             {/* Founder & Venture Pill */}

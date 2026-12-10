@@ -48,9 +48,9 @@ export function IdeaToLaunch({ asPageHero = false }: IdeaToLaunchProps) {
             {/* Right Description + Project Estimate CTA */}
             <div className="lg:col-span-5 space-y-6">
               <p className="max-w-md text-sm sm:text-base leading-relaxed text-[#666666]">
-                Fixed-scope milestones, weekly demos, and direct communication
-                with the engineer-founder. Share your brief and get a response{" "}
-                {siteConfig.availability.replySla.toLowerCase()}.
+                Written scope, milestone billing, weekly demos, and a reply{" "}
+                {siteConfig.availability.replySla.toLowerCase()} — working
+                directly with the engineer-founder.
               </p>
 
               <button
@@ -59,7 +59,7 @@ export function IdeaToLaunch({ asPageHero = false }: IdeaToLaunchProps) {
                 className="inline-flex h-14 items-center gap-3 rounded-xl bg-[#191919] px-6 text-sm font-semibold text-[#FFFFFF] transition duration-300 hover:-translate-y-0.5 hover:bg-black"
               >
                 <Layers className="h-4 w-4 text-[#70A0F5]" aria-hidden="true" />
-                <span>Get a project estimate in 24h</span>
+                <span>Get a project estimate within 24 hours</span>
               </button>
             </div>
           </div>

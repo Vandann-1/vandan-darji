@@ -61,7 +61,7 @@ export default function ContactPage() {
               </p>
               <p className="mt-1.5 text-xs sm:text-sm text-[#666666]">
                 Timezone overlap: {siteConfig.availability.timezoneOverlap} ·
-                Milestone contracts · Payments via{" "}
+                Written scope &amp; milestone billing · Payments via{" "}
                 {siteConfig.availability.paymentMethods}
               </p>
             </div>

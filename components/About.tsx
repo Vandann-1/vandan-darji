@@ -3,13 +3,7 @@ import { Instagram } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { MotionReveal } from "./MotionReveal";
 
-interface AboutProps {
-  showFullLink?: boolean;
-}
-
-export function About({ showFullLink: _showFullLink }: AboutProps) {
-  void _showFullLink;
-
+export function About() {
   return (
     <section
       id="about"
@@ -52,18 +46,19 @@ export function About({ showFullLink: _showFullLink }: AboutProps) {
                 id="about-heading"
                 className="font-heading text-2xl font-bold tracking-[-0.025em] text-[#171717] sm:text-3xl lg:text-[2.35rem] leading-[1.22]"
               >
-                I&apos;m a full-stack developer (Next.js, Django, AI) helping
-                founders ship MVPs, e-commerce, and AI products fast — working
-                directly with the engineer-founder.
+                I&apos;m a full-stack developer and founder of V2 Labs Global,
+                the studio I run for larger projects. I build websites,
+                e-commerce, SaaS products, mobile apps, and AI-powered software.
               </h2>
 
               <p className="max-w-2xl text-sm sm:text-base leading-[1.7] text-[#666666]">
-                I work best with seed-stage founders, SMBs, and product teams in
-                the US, UK, Canada, Australia, UAE, and Europe. Whether solo or
-                through V2 Labs Global — the studio I run — you get{" "}
-                {siteConfig.availability.timezoneOverlap} overlap, written
-                milestone contracts, and billing via{" "}
-                {siteConfig.availability.paymentMethods}.
+                I help founders, startups, and small businesses abroad who need
+                a reliable engineer instead of a large agency. You work directly
+                with me on clear milestones, frequent demos, and a real reply
+                within one business day — backed by [ADD NUMBER] projects
+                delivered across e-commerce, food safety, and salon/booking
+                platforms. Book a free 20-min call or request an estimate within
+                24 hours.
               </p>
 
               {/* Thin Divider + Attribution */}
@@ -73,7 +68,7 @@ export function About({ showFullLink: _showFullLink }: AboutProps) {
                     {siteConfig.name}
                   </p>
                   <p className="text-sm text-[#666666]">
-                    Full-Stack Developer · Founder,{" "}
+                    Full-Stack Developer &amp; Founder,{" "}
                     <a
                       href={siteConfig.company.url}
                       target="_blank"
@@ -99,7 +94,7 @@ export function About({ showFullLink: _showFullLink }: AboutProps) {
                       @{siteConfig.instagram.handle}
                     </span>
                     <span className="text-[#666666]">
-                      · Freelancer &amp; Founder
+                      · Engineer &amp; Founder
                     </span>
                   </a>
                 </div>
