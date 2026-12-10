@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Instagram, Phone } from "lucide-react";
-import { siteConfig } from "@/data/site";
+import { siteConfig, getContactEmailHref } from "@/data/site";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -137,10 +137,11 @@ export function Footer() {
               {/* Top Email Row */}
               <div className="flex items-center justify-center border-b border-white/15 px-6 py-6">
                 <a
-                  href="mailto:vandandarji13@gmail.com"
+                  href={getContactEmailHref()}
+                  aria-label={`Email ${siteConfig.name}`}
                   className="text-sm font-medium text-[#FFFFFF] hover:text-[#70A0F5] transition-colors break-all"
                 >
-                  vandandarji13@gmail.com
+                  {siteConfig.email}
                 </a>
               </div>
 

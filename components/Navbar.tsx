@@ -5,7 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus, X } from "lucide-react";
-import { siteConfig } from "@/data/site";
+import {
+  siteConfig,
+  getBookingHref,
+  getContactEmailHref,
+  isExternalBookingConfigured,
+} from "@/data/site";
 
 const OVERLAY_LINKS = [
   { label: "Home", href: "/" },
@@ -74,18 +79,35 @@ export function Navbar() {
 
           {/* Right Navigation Actions */}
           <div className="flex items-center gap-3">
-            <Link
-              href="/contact"
-              className="hidden md:flex h-14 items-center gap-2.5 rounded-xl bg-[#70A0F5] px-6 text-sm font-semibold text-[#171717] shadow-sm transition hover:bg-[#5A8DEE]"
-            >
-              <span
-                className="text-base font-bold leading-none"
-                aria-hidden="true"
+            {isExternalBookingConfigured() ? (
+              <a
+                href={getBookingHref()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden md:flex h-14 items-center gap-2.5 rounded-xl bg-[#70A0F5] px-6 text-sm font-semibold text-[#171717] shadow-sm transition hover:bg-[#5A8DEE]"
               >
-                ✕
-              </span>
-              <span>Let&apos;s Talk</span>
-            </Link>
+                <span
+                  className="text-base font-bold leading-none"
+                  aria-hidden="true"
+                >
+                  ✕
+                </span>
+                <span>Book a 20-min call</span>
+              </a>
+            ) : (
+              <Link
+                href={getBookingHref()}
+                className="hidden md:flex h-14 items-center gap-2.5 rounded-xl bg-[#70A0F5] px-6 text-sm font-semibold text-[#171717] shadow-sm transition hover:bg-[#5A8DEE]"
+              >
+                <span
+                  className="text-base font-bold leading-none"
+                  aria-hidden="true"
+                >
+                  ✕
+                </span>
+                <span>Book a 20-min call</span>
+              </Link>
+            )}
 
             <button
               type="button"
@@ -203,14 +225,14 @@ export function Navbar() {
                   {siteConfig.phone.display}
                 </a>
                 <a
-                  href="mailto:vandandarji13@gmail.com"
+                  href={getContactEmailHref()}
                   className="inline-flex items-center gap-2 font-medium text-[#171717] hover:text-[#2563EB] transition-colors"
                 >
                   <span className="flex h-5 w-5 items-center justify-center rounded-full border border-[#171717]/30 text-[#171717]">
                     <Plus className="h-3 w-3" aria-hidden="true" />
                   </span>
                   <span className="underline underline-offset-4">
-                    vandandarji13@gmail.com
+                    {siteConfig.email}
                   </span>
                 </a>
               </div>

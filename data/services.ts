@@ -13,75 +13,75 @@ export interface ServiceItem {
 
 export const servicesData = {
   eyebrow: "SERVICES",
-  heading: "Solutions I Can Help You Build.",
+  heading: "What I Can Help You Ship.",
   intro:
-    "Focused digital engineering designed to solve operational bottlenecks, launch products cleanly, and support long-term business growth.",
+    "Focused full-stack engineering for founders and businesses that need production software shipped fast — without agency bloat.",
   items: [
     {
       number: "01",
       slug: "web-development",
-      title: "Web Development",
+      title: "MVP & Full-Stack Web Apps",
       shortDescription:
-        "Business websites, landing pages, personal portfolios, custom web applications and responsive experiences.",
+        "Production Next.js & Django web apps, startup MVPs, and high-converting marketing sites built to scale.",
       extendedDescription:
-        "From high-clarity company flagships to full-stack web applications, every interface is engineered for speed, accessibility, and maintainable code structure.",
-      technologies: ["Next.js", "React", "Tailwind CSS", "Django"],
+        "I take your product from spec to live deployment with clean TypeScript/Next.js frontends, Django backends, authentication, and technical SEO baked in from day one.",
+      technologies: ["Next.js", "React", "TypeScript", "Django"],
       deliverables: [
-        "Responsive marketing & brand websites",
-        "Custom full-stack web applications",
-        "Component systems & clean UI architecture",
-        "SEO-ready & performance-tuned builds",
+        "Startup MVPs ready for first users & investors",
+        "High-speed marketing & SaaS landing pages",
+        "Clean, documented React & Next.js codebases",
+        "Technical SEO, analytics & Core Web Vitals tuning",
       ],
       icon: "code",
     },
     {
       number: "02",
       slug: "business-systems-automation",
-      title: "Business Systems & Automation",
+      title: "Custom SaaS, CRM & Automation",
       shortDescription:
-        "CRM, ERP, booking systems, workflow automation and custom business management platforms.",
+        "Internal operations tools, booking platforms, custom CRMs, and Django APIs that eliminate manual work.",
       extendedDescription:
-        "Tailored internal tools and operational backends that replace scattered spreadsheets with structured databases, role-based access, and reliable APIs.",
+        "I replace fragile spreadsheets and disconnected tools with role-based dashboards, PostgreSQL data models, and reliable Django REST APIs.",
       technologies: ["Python", "Django REST Framework", "PostgreSQL"],
       deliverables: [
-        "Custom CRM & lead-tracking platforms",
-        "Scheduling, booking & operations portals",
-        "REST API design & third-party integrations",
-        "Structured relational database modelling",
+        "Custom CRM, ERP & client portals",
+        "Booking, scheduling & workflow automation",
+        "REST APIs & third-party webhook integrations",
+        "Role-based permissions & relational data models",
       ],
       icon: "workflow",
     },
     {
       number: "03",
       slug: "ecommerce-development",
-      title: "E-commerce Development",
+      title: "E-Commerce Development",
       shortDescription:
-        "Online stores, product management, payment integrations and scalable commerce experiences.",
+        "Fast, conversion-focused online stores with clean catalog management and global payment flows.",
       extendedDescription:
-        "Conversion-focused digital storefronts built for smooth product discovery, reliable checkout flows, and straightforward catalog administration.",
+        "I build custom Next.js and Shopify storefronts engineered for mobile shoppers, fast checkout, and straightforward inventory management.",
       technologies: ["Next.js", "Shopify", "WordPress"],
       deliverables: [
-        "Custom storefronts & product catalogs",
-        "Checkout & payment gateway integration",
-        "Inventory & order management setup",
-        "Mobile-first shopping experiences",
+        "Custom storefronts & curated product catalogs",
+        "Stripe, PayPal & multi-currency checkout flows",
+        "Order, inventory & admin dashboard setup",
+        "Mobile-first product discovery & SEO structure",
       ],
       icon: "shopping-bag",
     },
     {
       number: "04",
       slug: "ai-intelligent-applications",
-      title: "AI & Intelligent Applications",
+      title: "AI Integrations & LLM Workflows",
       shortDescription:
-        "AI-powered applications, LLM integrations, knowledge retrieval and intelligent workflows.",
+        "Practical AI features — document Q&A, RAG pipelines, and workflow agents wired into your product.",
       extendedDescription:
-        "Practical AI systems built around real business data — connecting language models with retrieval pipelines and structured application workflows.",
+        "I integrate LLMs with your real business data using Python and LangChain so your team and customers get fast, grounded answers inside your existing app.",
       technologies: ["Python", "LLM APIs", "LangChain"],
       deliverables: [
-        "Document Q&A & knowledge retrieval systems",
-        "LLM-assisted workflow automation",
-        "Custom AI API services & prompt pipelines",
-        "Seamless integration into existing web apps",
+        "RAG document search & knowledge assistants",
+        "LLM-powered workflow & support automation",
+        "Custom Python AI microservices & APIs",
+        "Guardrails, source citations & usage logging",
       ],
       icon: "sparkles",
     },

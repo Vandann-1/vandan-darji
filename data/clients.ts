@@ -6,7 +6,7 @@ export interface ClientLogo {
 }
 
 export const clientsData = {
-  label: "Our clients",
+  label: "Clients I've worked with",
   periodBadge: "(9 brands · in 6 months)",
   items: [
     {

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, CheckCircle2, Zap } from "lucide-react";
 import { projectsData } from "@/data/projects";
+import { siteConfig } from "@/data/site";
 import { MotionReveal } from "./MotionReveal";
 
 export function SmarterWayBento() {
@@ -33,7 +34,8 @@ export function SmarterWayBento() {
             </h2>
 
             <p className="max-w-xs text-sm sm:text-base leading-relaxed text-[#666666]">
-              When websites stop being a problem and start being your solution.
+              Ship fast, maintainable web, e-commerce, and AI products without
+              agency bloat.
             </p>
           </div>
         </MotionReveal>
@@ -75,8 +77,8 @@ export function SmarterWayBento() {
                   Everything you need in one place
                 </h3>
                 <p className="text-xs leading-relaxed text-white/60">
-                  Design, build, deploy, and maintain — directly with a founder
-                  &amp; full-stack engineer.
+                  Design, build, deploy, and maintain — directly with the
+                  engineer-founder.
                 </p>
               </div>
             </div>
@@ -94,13 +96,13 @@ export function SmarterWayBento() {
                     href="/projects"
                     className="inline-flex items-center gap-1 text-xs font-semibold text-[#666666] hover:text-[#171717] transition-colors"
                   >
-                    <span>All projects</span>
+                    <span>All case studies</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </div>
 
                 <h3 className="mt-2 font-heading text-xl sm:text-2xl font-bold tracking-tight text-[#171717]">
-                  Real projects, live right now
+                  Live client builds &amp; blueprints
                 </h3>
               </div>
 
@@ -210,14 +212,14 @@ export function SmarterWayBento() {
                 </div>
 
                 <h3 className="mt-3 font-heading text-xl sm:text-2xl font-bold leading-snug tracking-tight text-[#171717]">
-                  High craft without
+                  Senior craft without
                   <br />
                   agency overhead
                 </h3>
 
                 <p className="mt-2.5 max-w-md text-xs sm:text-sm leading-relaxed text-[#666666]">
-                  Cut layers, not quality. Work directly with the engineer and
-                  founder building your product — from architecture to launch.
+                  Cut layers, not quality. Work directly with the
+                  engineer-founder architecting and shipping your product.
                 </p>
               </div>
 
@@ -233,10 +235,10 @@ export function SmarterWayBento() {
 
                 <div className="flex items-center gap-4">
                   <span className="w-24 shrink-0 text-xs font-semibold text-[#171717]">
-                    Vandan / V2 Labs
+                    With Me / V2 Labs
                   </span>
                   <div className="w-fit rounded-md bg-[#70A0F5] px-4 py-2 text-xs font-semibold text-[#171717]">
-                    Direct engineering execution
+                    Direct founder-to-founder delivery
                   </div>
                 </div>
               </div>
@@ -262,8 +264,8 @@ export function SmarterWayBento() {
                   aria-hidden="true"
                 />
                 <span>
-                  Reach out anytime — a real reply from me within one business
-                  day.
+                  Direct reply within one business day across{" "}
+                  {siteConfig.availability.timezoneOverlap}.
                 </span>
               </div>
             </div>
@@ -282,16 +284,16 @@ export function SmarterWayBento() {
 
               <div className="relative z-10 space-y-4">
                 <h3 className="font-heading text-xl sm:text-2xl font-bold leading-snug tracking-tight text-[#171717]">
-                  Focus on your business.
+                  Focus on your growth.
                   <br />
-                  I&apos;ll handle the web.
+                  I&apos;ll ship the product.
                 </h3>
 
                 <ul className="space-y-2 text-xs sm:text-sm font-medium text-[#171717]/85">
                   {[
-                    "Clean full-stack engineering",
-                    "Responsive, modern design",
-                    "Post-launch care & scaling",
+                    "Next.js, Django & AI engineering",
+                    "Fixed-scope milestone delivery",
+                    "100% code & IP ownership",
                   ].map((point) => (
                     <li key={point} className="flex items-center gap-2">
                       <CheckCircle2
@@ -310,7 +312,7 @@ export function SmarterWayBento() {
                   className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#FFFFFF] px-5 py-3.5 text-sm font-semibold text-[#171717] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
                 >
                   <Zap className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
-                  <span>Get a project estimate</span>
+                  <span>Get a project estimate in 24h</span>
                 </Link>
               </div>
             </div>

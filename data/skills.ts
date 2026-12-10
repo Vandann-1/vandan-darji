@@ -6,20 +6,21 @@ export interface SkillCategory {
 }
 
 export const skillsData = {
-  eyebrow: "TECHNICAL CAPABILITIES",
-  heading: "Tools & Stack I Build With.",
+  eyebrow: "TECHNICAL STACK",
+  heading: "Tools & Stack I Ship With.",
   intro:
-    "A practical, full-stack toolkit spanning modern frontend interfaces, robust Python backends, databases, and applied AI workflows.",
+    "A production-tested full-stack toolkit spanning Next.js frontends, Django backends, relational databases, and applied AI integrations.",
   categories: [
     {
       id: "frontend",
       title: "Frontend",
-      description: "Responsive, accessible interfaces and editorial web experiences.",
+      description: "Fast, responsive, accessible interfaces built for conversion.",
       skills: [
         "HTML",
         "CSS",
         "JavaScript",
-        "React (Intermediate)",
+        "TypeScript",
+        "React",
         "Next.js",
         "Tailwind CSS",
       ],
@@ -27,41 +28,42 @@ export const skillsData = {
     {
       id: "backend",
       title: "Backend",
-      description: "Structured server logic and scalable application foundations.",
+      description: "Structured server architecture, auth, and business logic.",
       skills: ["Python", "Django"],
     },
     {
       id: "frameworks-mobile",
-      title: "Frameworks & Mobile",
-      description: "API frameworks, cross-platform mobile, and AI orchestration.",
+      title: "APIs, Mobile & AI",
+      description: "REST APIs, cross-platform apps, and LLM orchestration.",
       skills: [
         "Django REST Framework",
         "Flutter",
         "LangChain",
-        "Android (Basics)",
+        "Android",
       ],
     },
     {
       id: "database",
-      title: "Database",
-      description: "Relational and document data modelling for reliable storage.",
-      skills: ["MySQL", "PostgreSQL", "SQLite", "MongoDB"],
+      title: "Databases",
+      description: "Relational and document schemas built for data integrity.",
+      skills: ["PostgreSQL", "MySQL", "SQLite", "MongoDB"],
     },
     {
       id: "tools",
-      title: "Tools & Cloud",
+      title: "Cloud & Delivery",
       description: "Version control, API testing, containers, and deployment.",
       skills: ["Git", "GitHub", "VS Code", "Postman", "Vercel", "AWS", "Docker"],
     },
     {
       id: "other",
-      title: "Architecture & Focus",
-      description: "System design principles applied across client and product builds.",
+      title: "Core Focus",
+      description: "Engineering standards applied across every client build.",
       skills: [
+        "MVP Development",
         "REST APIs",
         "SaaS Architecture",
         "AI Integration",
-        "Responsive Design",
+        "Technical SEO",
       ],
     },
   ] satisfies SkillCategory[],

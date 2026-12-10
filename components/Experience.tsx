@@ -135,14 +135,11 @@ export function Experience() {
                     </ul>
                   </div>
 
-                  <p className="mt-6 border-t border-[#E4E4E2] pt-4 text-xs text-[#666666]">
-                    Dates and internship details are configured as editable
-                    entries inside{" "}
-                    <code className="bg-[#F4F4F2] px-1.5 py-0.5 text-[#171717]">
-                      data/experience.ts
-                    </code>
-                    .
-                  </p>
+                  {entry.footerNote && (
+                    <p className="mt-6 border-t border-[#E4E4E2] pt-4 text-xs text-[#666666]">
+                      {entry.footerNote}
+                    </p>
+                  )}
                 </article>
               ))}
             </div>

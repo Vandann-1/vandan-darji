@@ -9,10 +9,14 @@ import { MotionReveal } from "./MotionReveal";
 function ClientTile({
   client,
   mobile = false,
+  decorative = false,
 }: {
   client: ClientLogo;
   mobile?: boolean;
+  decorative?: boolean;
 }) {
+  const imageAlt = decorative ? "" : `${client.name} client logo`;
+
   return (
     <div
       className={`flex items-center justify-center rounded-2xl border border-[#E4E4E2]/80 bg-[#FFFFFF] p-4 ${
@@ -23,7 +27,7 @@ function ClientTile({
         <div className="relative h-16 w-16 overflow-hidden rounded-full bg-[#FFFFFF]">
           <Image
             src={client.src}
-            alt={client.name}
+            alt={imageAlt}
             fill
             sizes="64px"
             className="scale-[1.08] object-cover grayscale contrast-150 brightness-110"
@@ -33,7 +37,7 @@ function ClientTile({
         <div className="relative h-12 w-36">
           <Image
             src={client.src}
-            alt={client.name}
+            alt={imageAlt}
             fill
             sizes="144px"
             className="object-contain grayscale contrast-150 mix-blend-multiply"
@@ -43,7 +47,7 @@ function ClientTile({
         <div className="relative h-16 w-28 overflow-hidden rounded-lg">
           <Image
             src={client.src}
-            alt={client.name}
+            alt={imageAlt}
             fill
             sizes="112px"
             className="object-contain grayscale contrast-150"
@@ -129,6 +133,7 @@ export function Clients() {
                   key={`top-${client.id}-${idx}`}
                   client={client}
                   mobile
+                  decorative
                 />
               ))}
             </motion.div>
@@ -150,6 +155,7 @@ export function Clients() {
                   key={`bottom-${client.id}-${idx}`}
                   client={client}
                   mobile
+                  decorative
                 />
               ))}
             </motion.div>

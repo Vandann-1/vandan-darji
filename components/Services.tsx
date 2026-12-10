@@ -64,7 +64,7 @@ export function Services({ detailed = false }: ServicesProps) {
               >
                 Solutions I Can Help You{" "}
                 <span className="bg-[#70A0F5] px-2.5 py-0.5 text-[#171717]">
-                  Build.
+                  Ship.
                 </span>
               </h2>
             </div>

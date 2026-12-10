@@ -3,9 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { siteConfig } from "@/data/site";
+import {
+  siteConfig,
+  getBookingHref,
+  isExternalBookingConfigured,
+} from "@/data/site";
 
 export function Hero() {
+  const bookingHref = getBookingHref();
+  const externalBooking = isExternalBookingConfigured();
   return (
     <section
       aria-label="Introduction"
@@ -58,7 +64,7 @@ export function Hero() {
 
           {/* Main Editorial Heading */}
           <h1 className="max-w-[1200px] font-heading text-[clamp(42px,5.9vw,108px)] font-bold leading-[1.01] tracking-[-0.06em] text-[#171717]">
-            <span>Building a </span>
+            <span>Shipping </span>
 
             {/* Inline Blue Electric Bolt Icon */}
             <svg
@@ -92,7 +98,7 @@ export function Hero() {
                 aria-hidden="true"
                 className="absolute inset-x-0 inset-y-[0.04em] -rotate-1 bg-[#70A0F5]"
               />
-              <span className="relative z-10 px-2">powerful</span>
+              <span className="relative z-10 px-2">scalable</span>
             </span>
 
             <br />
@@ -112,16 +118,15 @@ export function Hero() {
                 <path d="M24 24L9 37L4 27L24 24Z" fill="#60A5FA" />
                 <path d="M24 24L4 21L9 11L24 24Z" fill="#38BDF8" />
               </svg>
-              <span>digital product for you.</span>
+              <span>MVPs, stores &amp; AI apps.</span>
             </span>
           </h1>
 
           {/* Description + Identity Pill */}
           <div className="mt-10 flex flex-wrap items-center gap-8 md:mt-12 md:gap-12">
             <p className="max-w-[440px] text-base leading-[1.65] text-[#666666] md:text-[19px]">
-              Websites, e-commerce, SaaS products, mobile apps,
-              <br className="hidden md:block" />
-              and AI-powered software. Freelancer &amp; Founder.
+              Full-stack developer (Next.js, Django, AI integrations) helping
+              founders ship fast — directly with the engineer-founder.
             </p>
 
             {/* Founder & Venture Pill */}
@@ -130,8 +135,9 @@ export function Hero() {
                 <div className="relative h-9 w-9 overflow-hidden rounded-full border-2 border-[#FFFFFF] bg-[#FFFFFF]">
                   <Image
                     src="/images/vandan-portrait.jpg"
-                    alt={siteConfig.name}
+                    alt="Portrait of Vandan Darji, full-stack developer and founder of V2 Labs Global"
                     fill
+                    priority
                     sizes="36px"
                     className="object-cover object-top"
                   />
@@ -139,6 +145,7 @@ export function Hero() {
                 {["V2", "AI", "JS"].map((badge, i) => (
                   <div
                     key={badge}
+                    aria-hidden="true"
                     className={`flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#FFFFFF] text-xs font-bold ${
                       i === 0
                         ? "bg-[#70A0F5] text-[#171717]"
@@ -154,13 +161,13 @@ export function Hero() {
 
               <div>
                 <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#171717]">
-                  <span>Freelancer · CEO &amp; Founder</span>
+                  <span>Full-Stack Engineer · Founder</span>
                   <span className="rounded bg-[#DBEAFE] px-2 py-0.5 text-xs font-bold text-[#1D4ED8]">
                     V2 Labs Global
                   </span>
                 </div>
                 <p className="mt-1 text-sm text-[#666666]">
-                  @{siteConfig.instagram.handle} · {siteConfig.tagline}
+                  {siteConfig.tagline} · Direct delivery
                 </p>
               </div>
             </div>
@@ -168,31 +175,56 @@ export function Hero() {
 
           {/* CTA Buttons */}
           <div className="mt-12 flex flex-col gap-3 sm:mt-16 sm:flex-row sm:flex-wrap sm:gap-4 md:mt-24">
-            <Link
-              href="/projects"
-              className="flex h-[58px] sm:h-[70px] w-full sm:w-auto items-center justify-center gap-3 rounded-xl bg-[#191919] px-7 text-base font-semibold text-[#FFFFFF] whitespace-nowrap transition duration-300 hover:-translate-y-1 hover:bg-black"
-            >
-              <svg
-                width="20"
-                height="18"
-                viewBox="0 0 28 24"
-                fill="none"
-                aria-hidden="true"
-                className="shrink-0"
+            {externalBooking ? (
+              <a
+                href={bookingHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-[58px] sm:h-[70px] w-full sm:w-auto items-center justify-center gap-3 rounded-xl bg-[#191919] px-7 text-base font-semibold text-[#FFFFFF] whitespace-nowrap transition duration-300 hover:-translate-y-1 hover:bg-black"
               >
-                <path d="M2 4L10 20L15 10L12 4H2Z" fill="#70A0F5" />
-                <path d="M13 4L18 14L26 4H13Z" fill="#93C5FD" />
-              </svg>
-              <span>Explore My Work</span>
-            </Link>
+                <svg
+                  width="20"
+                  height="18"
+                  viewBox="0 0 28 24"
+                  fill="none"
+                  aria-hidden="true"
+                  className="shrink-0"
+                >
+                  <path d="M2 4L10 20L15 10L12 4H2Z" fill="#70A0F5" />
+                  <path d="M13 4L18 14L26 4H13Z" fill="#93C5FD" />
+                </svg>
+                <span>Book a free 20-min call</span>
+              </a>
+            ) : (
+              <Link
+                href={bookingHref}
+                className="flex h-[58px] sm:h-[70px] w-full sm:w-auto items-center justify-center gap-3 rounded-xl bg-[#191919] px-7 text-base font-semibold text-[#FFFFFF] whitespace-nowrap transition duration-300 hover:-translate-y-1 hover:bg-black"
+              >
+                <svg
+                  width="20"
+                  height="18"
+                  viewBox="0 0 28 24"
+                  fill="none"
+                  aria-hidden="true"
+                  className="shrink-0"
+                >
+                  <path d="M2 4L10 20L15 10L12 4H2Z" fill="#70A0F5" />
+                  <path d="M13 4L18 14L26 4H13Z" fill="#93C5FD" />
+                </svg>
+                <span>Book a free 20-min call</span>
+              </Link>
+            )}
 
             <Link
-              href="/services"
+              href="/projects"
               className="flex h-[58px] sm:h-[70px] w-full sm:w-auto items-center justify-center gap-3 rounded-xl bg-[#FFFFFF] px-7 text-base font-semibold text-[#171717] whitespace-nowrap shadow-sm border border-[#E4E4E2] transition duration-300 hover:-translate-y-1 hover:shadow-md"
             >
-              <span>How I Build</span>
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#DBEAFE] text-xs font-bold text-[#2563EB]">
-                ?
+              <span>View Case Studies</span>
+              <span
+                aria-hidden="true"
+                className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#DBEAFE] text-xs font-bold text-[#2563EB]"
+              >
+                &rarr;
               </span>
             </Link>
           </div>

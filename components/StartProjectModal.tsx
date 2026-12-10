@@ -79,30 +79,30 @@ export function StartProjectModal({ open, onClose }: StartProjectModalProps) {
   const validateCurrentStep = (): boolean => {
     setError(null);
     if (step === 1 && fullName.trim().length < 2) {
-      setError("Please enter your name.");
+      setError("Please enter your full name (at least 2 characters).");
       return false;
     }
     if (step === 2 && brandName.trim().length < 2) {
-      setError("Please tell us what to call your brand or company.");
+      setError("Please enter your company, startup, or project name.");
       return false;
     }
     if (step === 3 && contactNumber.trim().length < 6) {
-      setError("Please enter a valid contact number.");
+      setError("Please enter a valid phone or WhatsApp number with country code.");
       return false;
     }
     if (
       step === 4 &&
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
     ) {
-      setError("Please enter a valid email address.");
+      setError("Please enter a valid work or personal email address.");
       return false;
     }
     if (step === 5 && selectedServices.length === 0) {
-      setError("Please select at least one service.");
+      setError("Please select at least one capability you need.");
       return false;
     }
     if (step === 6 && businessDetails.trim().length < 10) {
-      setError("Please share a bit about your business (at least 10 characters).");
+      setError("Please share a few details about your goals and timeline (at least 10 characters).");
       return false;
     }
     return true;
@@ -146,10 +146,10 @@ export function StartProjectModal({ open, onClose }: StartProjectModalProps) {
       if (response.ok && data.success !== false) {
         setSubmitted(true);
       } else {
-        setError(data.message || "Unable to send your brief. Please try again.");
+        setError(data.message || "Unable to submit your project brief. Please try again or email directly.");
       }
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError("Network error while sending your brief. Please check your connection and try again.");
     } finally {
       setIsSending(false);
     }
@@ -158,27 +158,27 @@ export function StartProjectModal({ open, onClose }: StartProjectModalProps) {
   const stepMeta = [
     {
       heading: "WHAT'S YOUR NAME?",
-      subtitle: "Let's start with who I'll be collaborating with.",
+      subtitle: "Let's start with who I'll be working with.",
     },
     {
-      heading: "WHAT DO WE CALL YOUR BRAND?",
-      subtitle: "Your company, startup, or project name.",
+      heading: "COMPANY OR PROJECT NAME?",
+      subtitle: "Your startup, business, or product name.",
     },
     {
-      heading: "YOUR CONTACT NUMBER?",
-      subtitle: "Where I can reach you via call or WhatsApp.",
+      heading: "PHONE OR WHATSAPP NUMBER?",
+      subtitle: "Include country code (e.g. +1, +44, +971, +91) if you prefer a quick message.",
     },
     {
       heading: "YOUR EMAIL ADDRESS?",
-      subtitle: "Where I can send your scope, timeline, and updates.",
+      subtitle: "I'll send your scope estimate and proposed timeline here within 1 business day.",
     },
     {
-      heading: "WHAT ARE YOU LOOKING FOR?",
-      subtitle: "Select the capabilities your project requires right now.",
+      heading: "WHAT DO YOU NEED BUILT?",
+      subtitle: "Select the services or stack capabilities your project requires.",
     },
     {
-      heading: "TELL US ABOUT YOUR BUSINESS",
-      subtitle: "Share your goals, key features, or target timeline.",
+      heading: "TELL ME ABOUT YOUR PROJECT",
+      subtitle: "Share your core problem, key features, target launch date, and rough budget.",
     },
   ][step - 1];
 
@@ -263,7 +263,7 @@ export function StartProjectModal({ open, onClose }: StartProjectModalProps) {
                         setError(null);
                         setFullName(e.target.value);
                       }}
-                      placeholder="e.g. Rohan Sharma"
+                      placeholder="e.g. Alex Morgan"
                       className="w-full rounded-2xl border-2 border-[#171717] bg-[#F4F4F2] px-4 py-3.5 text-base font-medium text-[#171717] placeholder:text-[#666666]/70 focus:bg-[#FFFFFF]"
                     />
                   </div>
@@ -272,7 +272,7 @@ export function StartProjectModal({ open, onClose }: StartProjectModalProps) {
                 {step === 2 && (
                   <div>
                     <label htmlFor="wizard-brand" className="sr-only">
-                      Brand Name
+                      Brand or Company Name
                     </label>
                     <input
                       id="wizard-brand"
@@ -283,7 +283,7 @@ export function StartProjectModal({ open, onClose }: StartProjectModalProps) {
                         setError(null);
                         setBrandName(e.target.value);
                       }}
-                      placeholder="e.g. V2 Labs Global"
+                      placeholder="e.g. Northstar Labs"
                       className="w-full rounded-2xl border-2 border-[#171717] bg-[#F4F4F2] px-4 py-3.5 text-base font-medium text-[#171717] placeholder:text-[#666666]/70 focus:bg-[#FFFFFF]"
                     />
                   </div>
@@ -292,7 +292,7 @@ export function StartProjectModal({ open, onClose }: StartProjectModalProps) {
                 {step === 3 && (
                   <div>
                     <label htmlFor="wizard-phone" className="sr-only">
-                      Contact Number
+                      Phone or WhatsApp Number
                     </label>
                     <input
                       id="wizard-phone"
@@ -303,7 +303,7 @@ export function StartProjectModal({ open, onClose }: StartProjectModalProps) {
                         setError(null);
                         setContactNumber(e.target.value);
                       }}
-                      placeholder="+91 98765 43210"
+                      placeholder="+1 (555) 234-5678"
                       className="w-full rounded-2xl border-2 border-[#171717] bg-[#F4F4F2] px-4 py-3.5 text-base font-medium text-[#171717] placeholder:text-[#666666]/70 focus:bg-[#FFFFFF]"
                     />
                   </div>
@@ -323,7 +323,7 @@ export function StartProjectModal({ open, onClose }: StartProjectModalProps) {
                         setError(null);
                         setEmail(e.target.value);
                       }}
-                      placeholder="you@brand.com"
+                      placeholder="alex@company.com"
                       className="w-full rounded-2xl border-2 border-[#171717] bg-[#F4F4F2] px-4 py-3.5 text-base font-medium text-[#171717] placeholder:text-[#666666]/70 focus:bg-[#FFFFFF]"
                     />
                   </div>
@@ -355,7 +355,7 @@ export function StartProjectModal({ open, onClose }: StartProjectModalProps) {
                 {step === 6 && (
                   <div>
                     <label htmlFor="wizard-business" className="sr-only">
-                      Tell us about your business
+                      Tell me about your project
                     </label>
                     <textarea
                       id="wizard-business"
@@ -366,7 +366,7 @@ export function StartProjectModal({ open, onClose }: StartProjectModalProps) {
                         setError(null);
                         setBusinessDetails(e.target.value);
                       }}
-                      placeholder="Briefly describe your business, what you want to build, and your expected timeline..."
+                      placeholder="Briefly describe what you're building, target launch date, and any key integrations..."
                       className="w-full resize-y rounded-2xl border-2 border-[#171717] bg-[#F4F4F2] px-4 py-3.5 text-sm font-medium text-[#171717] placeholder:text-[#666666]/70 focus:bg-[#FFFFFF]"
                     />
                   </div>
@@ -428,14 +428,14 @@ export function StartProjectModal({ open, onClose }: StartProjectModalProps) {
                 </div>
                 <div className="space-y-2">
                   <h3 className="font-heading text-2xl font-extrabold text-[#171717]">
-                    Success! Your brief has been sent.
+                    Project brief received.
                   </h3>
                   <p className="text-sm text-[#666666]">
-                    Thank you, {fullName}. I&apos;ve received the details for{" "}
+                    Thank you, {fullName}. I&apos;ve received your brief for{" "}
                     <span className="font-semibold text-[#171717]">
                       {brandName}
                     </span>{" "}
-                    and will follow up within 24 hours.
+                    and will reply within one business day.
                   </p>
                 </div>
                 <button

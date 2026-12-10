@@ -36,7 +36,7 @@ export function TrustedFounders() {
             {/* Monochrome Studio Background Image */}
             <Image
               src="/images/trusted-founders-bg.jpg"
-              alt="Founder working on a laptop in a minimalist studio"
+              alt="Developer working on a laptop in a minimalist workspace"
               fill
               sizes="(max-width: 1340px) 100vw, 1340px"
               className="object-cover object-center grayscale opacity-85 select-none"
@@ -69,8 +69,8 @@ export function TrustedFounders() {
               </h2>
 
               <p className="max-w-md text-sm sm:text-base leading-relaxed text-white/75">
-                Real feedback from founders and businesses who&apos;ve shipped
-                with me &mdash; faster, smarter, built to last.
+                Client feedback from founders and businesses across web,
+                e-commerce, SaaS, and AI builds.
               </p>
             </div>
 
@@ -96,7 +96,10 @@ export function TrustedFounders() {
 
               {/* Project & Rating Cluster */}
               <div className="flex items-center gap-3.5">
-                <div className="flex items-center -space-x-2 rounded-full bg-[#FFFFFF] p-1.5 shadow-sm">
+                <div
+                  aria-hidden="true"
+                  className="flex items-center -space-x-2 rounded-full bg-[#FFFFFF] p-1.5 shadow-sm"
+                >
                   {[
                     { label: "H", bg: "bg-[#171717] text-[#FFFFFF]" },
                     { label: "W", bg: "bg-[#F4F4F2] text-[#171717]" },

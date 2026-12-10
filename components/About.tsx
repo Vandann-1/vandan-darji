@@ -25,7 +25,7 @@ export function About({ showFullLink: _showFullLink }: AboutProps) {
               <div className="relative aspect-[4/5] w-full max-w-md mx-auto lg:max-w-none overflow-hidden bg-[#F4F4F2]">
                 <Image
                   src="/images/vandan-about-portrait.jpg"
-                  alt="Vandan Darji — Freelancer, Developer, and CEO & Founder of V2 Labs Global"
+                  alt="Vandan Darji — Full-stack developer and founder of V2 Labs Global"
                   fill
                   sizes="(max-width: 1024px) 100vw, 460px"
                   className="object-cover object-top"
@@ -52,17 +52,18 @@ export function About({ showFullLink: _showFullLink }: AboutProps) {
                 id="about-heading"
                 className="font-heading text-2xl font-bold tracking-[-0.025em] text-[#171717] sm:text-3xl lg:text-[2.35rem] leading-[1.22]"
               >
-                As a freelancer and CEO &amp; Founder of V2 Labs Global, I help
-                founders and teams ship stunning, strategically sound products
-                that engage their audience. I work closely with you to ensure
-                every detail is aligned with your goals.
+                I&apos;m a full-stack developer (Next.js, Django, AI) helping
+                founders ship MVPs, e-commerce, and AI products fast — working
+                directly with the engineer-founder.
               </h2>
 
               <p className="max-w-2xl text-sm sm:text-base leading-[1.7] text-[#666666]">
-                From concept to launch, I craft websites, e-commerce stores,
-                SaaS products, mobile apps, and AI-powered custom software that
-                solve real-world problems and deliver lasting value — building
-                products that last.
+                I work best with seed-stage founders, SMBs, and product teams in
+                the US, UK, Canada, Australia, UAE, and Europe. Whether solo or
+                through V2 Labs Global — the studio I run — you get{" "}
+                {siteConfig.availability.timezoneOverlap} overlap, written
+                milestone contracts, and billing via{" "}
+                {siteConfig.availability.paymentMethods}.
               </p>
 
               {/* Thin Divider + Attribution */}
@@ -72,7 +73,7 @@ export function About({ showFullLink: _showFullLink }: AboutProps) {
                     {siteConfig.name}
                   </p>
                   <p className="text-sm text-[#666666]">
-                    Freelancer · CEO &amp; Founder,{" "}
+                    Full-Stack Developer · Founder,{" "}
                     <a
                       href={siteConfig.company.url}
                       target="_blank"

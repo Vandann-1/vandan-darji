@@ -1,3 +1,5 @@
+import { siteConfig } from "./site";
+
 export interface FaqItem {
   number: string;
   question: string;
@@ -8,32 +10,31 @@ export const faqData = {
   headingPrefix: "Got",
   headingHighlight: "questions?",
   subtitle:
-    "If you have any other questions or need more information, feel free to reach out directly.",
-  ctaLabel: "Ask a question",
+    "Straight answers on scope, pricing, timelines, and working across timezones.",
+  ctaLabel: "Book a free 20-min call",
   leftColumn: [
     {
       number: "01/",
-      question: "What services do you offer?",
+      question: "What can I hire you to build?",
       answer:
-        "Business websites and landing pages, custom e-commerce storefronts, SaaS platforms, CRM/ERP workflow automation, mobile apps, and AI-powered applications.",
+        "I build startup MVPs, SaaS web apps, custom e-commerce storefronts, internal CRM/ERP tools, and AI integrations (RAG, document Q&A, LLM workflows) using Next.js and Django.",
     },
     {
       number: "02/",
-      question: "What does the engagement process look like?",
-      answer:
-        "We begin with your 6-step project brief and a discovery call, lock in scope and milestones, ship iterative builds with regular demos, and launch smoothly.",
+      question: "How does your process & timezone overlap work?",
+      answer: `We start with a 20-minute discovery call and a written scope. I ship weekly milestones with live staging demos, async Loom/Slack updates, and ${siteConfig.availability.timezoneOverlap} overlap for US, UK, EU, UAE, Canada, and Australia teams.`,
     },
     {
       number: "03/",
       question: "What tech stack do you use?",
       answer:
-        "Next.js, React, TypeScript, and Tailwind CSS for the frontend; Python, Django, Django REST Framework, PostgreSQL, and MongoDB for the backend; Flutter for mobile; and LangChain & LLM APIs for AI.",
+        "Next.js, React, TypeScript, and Tailwind CSS on the frontend; Python, Django, Django REST Framework, and PostgreSQL/MongoDB on the backend; Flutter for mobile; and LangChain with OpenAI/LLM APIs for AI features.",
     },
     {
       number: "04/",
-      question: "How long does a project take?",
+      question: "How fast can you ship a project?",
       answer:
-        "Landing pages: 1–2 weeks. Full websites: 3–6 weeks. E-commerce: 4–8 weeks. Apps and custom software: 8–16 weeks depending on scope. You get a milestone schedule on day one.",
+        "Marketing sites take 1–2 weeks. Custom web platforms and e-commerce builds take 3–6 weeks. Full SaaS MVPs or AI-integrated apps typically ship in 4–10 weeks, with a clear milestone schedule before we start.",
     },
   ] satisfies FaqItem[],
   rightColumn: [
@@ -41,19 +42,18 @@ export const faqData = {
       number: "05/",
       question: "Do you offer post-launch support?",
       answer:
-        "Yes — whether working directly with me or with my team at V2 Labs Global, ongoing maintenance, performance updates, and new feature iterations are supported.",
+        "Yes. After launch, you can work directly with me or with V2 Labs Global — the studio I run — on a monthly retainer or per-sprint basis for updates, monitoring, and new features.",
     },
     {
       number: "06/",
-      question: "How does pricing work?",
-      answer:
-        "Every project is scoped transparently around your goals and timeline — either fixed-milestone pricing for defined builds or ongoing retainers for continuous product development.",
+      question: "How do pricing, contracts, and payments work?",
+      answer: `Projects run on a written contract with fixed-scope, milestone-based billing (starting at [ADD STARTING PRICE RANGE IN USD]) or monthly retainers for ongoing builds. International payments are accepted via ${siteConfig.availability.paymentMethods}.`,
     },
     {
       number: "07/",
-      question: "Do we own what you build?",
+      question: "Who owns the code and IP?",
       answer:
-        "Yes, 100%. Upon completion, all source code, repositories, design assets, and deployment configurations belong fully to you.",
+        "You own 100% of the IP. Upon milestone payment, all source code, Git repositories, design files, and cloud deployment configurations belong exclusively to you.",
     },
   ] satisfies FaqItem[],
 };

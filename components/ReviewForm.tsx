@@ -97,7 +97,7 @@ export function ReviewForm({ onSubmitted }: ReviewFormProps) {
       if (response.ok && data.success !== false) {
         setStatus({
           type: "success",
-          text: "Success! Your review has been sent. Thank you for sharing your feedback.",
+          text: "Thank you — your review has been submitted. I reply to all client messages within one business day.",
         });
         setFullName("");
         setWebsiteLink("");
@@ -108,13 +108,15 @@ export function ReviewForm({ onSubmitted }: ReviewFormProps) {
       } else {
         setStatus({
           type: "error",
-          text: data.message || "Error sending your review. Please try again.",
+          text:
+            data.message ||
+            "Unable to submit your review right now. Please try again shortly.",
         });
       }
     } catch {
       setStatus({
         type: "error",
-        text: "Something went wrong. Please try again.",
+        text: "Network error while submitting your review. Please check your connection and try again.",
       });
     } finally {
       setIsSending(false);
@@ -148,7 +150,7 @@ export function ReviewForm({ onSubmitted }: ReviewFormProps) {
             htmlFor="review-contact-number"
             className="block text-xs font-bold uppercase tracking-wider text-[#171717]"
           >
-            Contact Number *
+            Phone or WhatsApp (with country code) *
           </label>
           <input
             id="review-contact-number"
@@ -157,7 +159,7 @@ export function ReviewForm({ onSubmitted }: ReviewFormProps) {
             required
             value={contactNumber}
             onChange={(e) => setContactNumber(e.target.value)}
-            placeholder="+91 98765 43210"
+            placeholder="+1 (555) 234-5678"
             className="mt-1.5 w-full rounded-xl border border-[#E4E4E2] bg-[#F4F4F2] px-4 py-3 text-sm text-[#171717] placeholder:text-[#666666]/70 focus:border-[#70A0F5]"
           />
         </div>
@@ -247,7 +249,7 @@ export function ReviewForm({ onSubmitted }: ReviewFormProps) {
           required
           value={review}
           onChange={(e) => setReview(e.target.value)}
-          placeholder="Share your experience working with Vandan Darji / V2 Labs Global..."
+          placeholder="Share what we built together, how communication felt, and the outcome..."
           className="mt-1.5 w-full resize-y rounded-xl border border-[#E4E4E2] bg-[#F4F4F2] px-4 py-3 text-sm text-[#171717] placeholder:text-[#666666]/70 focus:border-[#70A0F5]"
         />
       </div>

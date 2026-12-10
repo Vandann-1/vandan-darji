@@ -60,7 +60,7 @@ export function Projects({ showFilters = false, limit }: ProjectsProps) {
 
         {showFilters && (
           <div
-            role="tablist"
+            role="group"
             aria-label="Filter projects by category"
             className="mt-8 flex flex-wrap gap-2"
           >
@@ -70,8 +70,7 @@ export function Projects({ showFilters = false, limit }: ProjectsProps) {
                 <button
                   key={category}
                   type="button"
-                  role="tab"
-                  aria-selected={active}
+                  aria-pressed={active}
                   onClick={() => setSelectedCategory(category)}
                   className={`px-4 py-2 text-xs font-semibold uppercase tracking-wider border transition-colors ${
                     active
@@ -124,13 +123,6 @@ export function Projects({ showFilters = false, limit }: ProjectsProps) {
                       {project.summary}
                     </p>
 
-                    <div className="border-l-2 border-[#70A0F5] pl-3.5 text-sm text-[#171717]">
-                      <span className="font-semibold">Focus: </span>
-                      <span className="text-[#666666]">
-                        {project.problemSolved}
-                      </span>
-                    </div>
-
                     <ul className="space-y-1.5 pt-1 text-sm text-[#666666]">
                       {project.architectureHighlights.map((item) => (
                         <li key={item} className="flex items-start gap-2">
@@ -142,6 +134,13 @@ export function Projects({ showFilters = false, limit }: ProjectsProps) {
                         </li>
                       ))}
                     </ul>
+
+                    <div className="border-l-2 border-[#70A0F5] pl-3.5 text-sm text-[#171717]">
+                      <span className="font-semibold">Result: </span>
+                      <span className="text-[#666666]">
+                        {project.problemSolved}
+                      </span>
+                    </div>
                   </div>
 
                   <div className="mt-6 pt-5 border-t border-[#E4E4E2] flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -163,7 +162,7 @@ export function Projects({ showFilters = false, limit }: ProjectsProps) {
                         rel="noopener noreferrer"
                         className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#171717] hover:underline underline-offset-4"
                       >
-                        <span>View Project</span>
+                        <span>View Live Project</span>
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                       </a>
                     ) : (
@@ -173,7 +172,7 @@ export function Projects({ showFilters = false, limit }: ProjectsProps) {
                         )}`}
                         className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#171717] hover:underline underline-offset-4"
                       >
-                        <span>Build Similar</span>
+                        <span>Request Similar Build</span>
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                       </Link>
                     )}
@@ -190,7 +189,7 @@ export function Projects({ showFilters = false, limit }: ProjectsProps) {
               href="/projects"
               className="inline-flex items-center gap-2 border border-[#171717] bg-[#70A0F5] px-6 py-3.5 text-sm font-semibold text-[#171717] transition-colors hover:bg-[#DBEAFE]"
             >
-              <span>View All Solution Blueprints</span>
+              <span>View All Case Studies</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

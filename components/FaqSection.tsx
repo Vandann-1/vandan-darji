@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Plus, X } from "lucide-react";
 import { faqData, type FaqItem } from "@/data/faq";
+import { getBookingHref, isExternalBookingConfigured } from "@/data/site";
 import { MotionReveal } from "./MotionReveal";
 
 function FaqCard({
@@ -102,13 +103,25 @@ export function FaqSection() {
             </p>
 
             <div className="pt-1">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#171717] hover:text-[#2563EB] transition-colors"
-              >
-                <span>{faqData.ctaLabel}</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
+              {isExternalBookingConfigured() ? (
+                <a
+                  href={getBookingHref()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#171717] hover:text-[#2563EB] transition-colors"
+                >
+                  <span>{faqData.ctaLabel}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              ) : (
+                <Link
+                  href={getBookingHref()}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#171717] hover:text-[#2563EB] transition-colors"
+                >
+                  <span>{faqData.ctaLabel}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              )}
             </div>
           </div>
         </MotionReveal>

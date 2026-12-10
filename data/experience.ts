@@ -3,10 +3,10 @@ export interface ExperienceEntry {
   organization: string;
   role: string;
   period: string;
-  isEditablePlaceholder?: boolean;
   locationOrType: string;
   description: string;
   highlights: string[];
+  footerNote?: string;
   ctaLabel?: string;
   ctaHref?: string;
 }
@@ -17,19 +17,19 @@ export const experienceData = {
   featured: {
     id: "v2-labs-global",
     organization: "V2 Labs Global",
-    role: "CEO & Co-Founder",
+    role: "CEO & Founder",
     period: "Present",
-    locationOrType: "Leadership & Technology Solutions",
+    locationOrType: "Product Studio & Consulting",
     description:
-      "Leading a technology-driven digital solutions company focused on helping businesses establish, improve and scale their digital presence.",
+      "Through V2 Labs Global — the studio I run — we partner with founders and growing businesses to design, engineer, and ship reliable web platforms, e-commerce stores, and AI workflows.",
     highlights: [
-      "Business strategy and development.",
-      "Client relationships and partnerships.",
-      "Product planning and execution.",
-      "Digital solutions and service delivery.",
-      "Team coordination and business growth.",
+      "Direct founder-to-founder scoping, architecture, and delivery.",
+      "End-to-end execution across Next.js, Django, and AI integrations.",
+      "Clear milestone plans, weekly demos, and predictable shipping.",
+      "Post-launch maintenance, performance tuning, and feature iteration.",
+      "Hands-on technical leadership across our client builds.",
     ],
-    ctaLabel: "Explore V2 Labs Global",
+    ctaLabel: "Visit V2 Labs Global",
     ctaHref: "https://v2labsglobal.com",
   } satisfies ExperienceEntry,
   additional: [
@@ -37,16 +37,17 @@ export const experienceData = {
       id: "webproarts-internship",
       organization: "WebProarts",
       role: "Web Development Intern",
-      period: "Editable Duration — Update in data/experience.ts",
-      isEditablePlaceholder: true,
-      locationOrType: "Internship Experience",
+      period: "[ADD REAL DATES]",
+      locationOrType: "Industry Internship",
       description:
-        "Hands-on industry internship contributing to web development workflows, responsive layouts, and practical production code.",
+        "Contributed to client web development workflows, responsive UI implementation, and production QA in a commercial agency setting.",
       highlights: [
-        "Editable responsibility: Collaborated on front-end implementation and responsive UI components.",
-        "Editable responsibility: Assisted in testing, debugging, and refining web deliverables.",
-        "Update dates, role title, and specific deliverables in data/experience.ts.",
+        "Built responsive front-end layouts and reusable UI components.",
+        "Tested, debugged, and refined live web deliverables prior to launch.",
+        "[ADD REAL DELIVERABLE OR METRIC FROM THIS INTERNSHIP]",
       ],
+      footerNote:
+        "Commercial front-end foundation prior to founding V2 Labs Global.",
     },
   ] satisfies ExperienceEntry[],
 };

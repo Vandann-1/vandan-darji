@@ -2,11 +2,18 @@
 
 import { useState } from "react";
 import { Layers } from "lucide-react";
+import { siteConfig } from "@/data/site";
 import { MotionReveal } from "./MotionReveal";
 import { StartProjectModal } from "./StartProjectModal";
 
-export function IdeaToLaunch() {
+interface IdeaToLaunchProps {
+  asPageHero?: boolean;
+}
+
+export function IdeaToLaunch({ asPageHero = false }: IdeaToLaunchProps) {
   const [wizardOpen, setWizardOpen] = useState(false);
+
+  const HeadingTag = asPageHero ? "h1" : "h2";
 
   return (
     <section
@@ -18,7 +25,7 @@ export function IdeaToLaunch() {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
             {/* Left Bold Headline */}
             <div className="lg:col-span-7">
-              <h2
+              <HeadingTag
                 id="idea-to-launch-heading"
                 className="font-heading text-4xl font-bold tracking-[-0.045em] text-[#171717] sm:text-5xl lg:text-[3.75rem] leading-[1.06]"
               >
@@ -35,15 +42,15 @@ export function IdeaToLaunch() {
                 <span> to launch</span>
                 <br />
                 <span>in weeks, not months.</span>
-              </h2>
+              </HeadingTag>
             </div>
 
-            {/* Right Description + Start a Project CTA */}
+            {/* Right Description + Project Estimate CTA */}
             <div className="lg:col-span-5 space-y-6">
               <p className="max-w-md text-sm sm:text-base leading-relaxed text-[#666666]">
-                Clear scope, frequent demos, a real shipping schedule. No
-                drawn-out meetings, no surprises &mdash; just a working product
-                on a real timeline.
+                Fixed-scope milestones, weekly demos, and direct communication
+                with the engineer-founder. Share your brief and get a response{" "}
+                {siteConfig.availability.replySla.toLowerCase()}.
               </p>
 
               <button
@@ -52,7 +59,7 @@ export function IdeaToLaunch() {
                 className="inline-flex h-14 items-center gap-3 rounded-xl bg-[#191919] px-6 text-sm font-semibold text-[#FFFFFF] transition duration-300 hover:-translate-y-0.5 hover:bg-black"
               >
                 <Layers className="h-4 w-4 text-[#70A0F5]" aria-hidden="true" />
-                <span>Start a Project</span>
+                <span>Get a project estimate in 24h</span>
               </button>
             </div>
           </div>

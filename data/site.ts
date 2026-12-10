@@ -4,7 +4,7 @@ export interface NavItem {
 }
 
 export interface SocialLink {
-  id: "linkedin" | "github" | "instagram" | "email";
+  id: "linkedin" | "github" | "whatsapp" | "instagram" | "email";
   label: string;
   /**
    * Set your live profile URL (or mailto:you@domain.com for email).
@@ -14,22 +14,51 @@ export interface SocialLink {
   displayValue: string;
 }
 
+const rawSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://vandandarji.online";
+const primaryEmail =
+  process.env.NEXT_PUBLIC_CONTACT_EMAIL || "[ADD hello@vandandarji.online]";
+const bookingUrl =
+  process.env.NEXT_PUBLIC_BOOKING_URL || "[ADD BOOKING LINK]";
+
+export function getContactEmailHref(): string {
+  return primaryEmail.startsWith("[ADD")
+    ? "mailto:vandandarji13@gmail.com"
+    : `mailto:${primaryEmail}`;
+}
+
+export function getBookingHref(): string {
+  return bookingUrl.startsWith("http") ? bookingUrl : "/contact";
+}
+
+export function isExternalBookingConfigured(): boolean {
+  return bookingUrl.startsWith("http");
+}
+
 export const siteConfig = {
   name: "Vandan Darji",
   wordmark: "VANDAN DARJI",
-  title: "Vandan Darji — Developer, Entrepreneur & CEO of V2 Labs Global",
+  title: "Vandan Darji | Next.js, Django & AI Full-Stack Developer",
   description:
-    "I build digital products, modern web applications and technology-driven solutions that help businesses move forward.",
-  tagline: "Think. Build. Innovate. Scale.",
-  brandHeadline: "Turning Ideas Into Digital Experiences.",
-  footerTagline: "Building ideas into meaningful digital experiences.",
-  footerSignOff: "Designed & Developed with purpose.",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+    "Full-stack developer (Next.js, Django, AI) helping startups and businesses ship MVPs, e-commerce & AI apps fast. Work directly with the engineer-founder.",
+  tagline: "Next.js · Django · AI Integrations",
+  brandHeadline: "Ship production software without agency overhead.",
+  footerTagline: "Full-stack engineering for founders and growing teams.",
+  footerSignOff: "Engineered by Vandan Darji.",
+  siteUrl: rawSiteUrl.replace(/\/$/, ""),
+  ogImage: "/images/trusted-founders-bg.jpg",
+  email: primaryEmail,
+  bookingUrl,
+  availability: {
+    timezoneOverlap: "[ADD TIMEZONE OVERLAP]",
+    paymentMethods: "[ADD: Wise / PayPal / Stripe]",
+    replySla: "Within 1 business day",
+  },
   company: {
     name: "V2 Labs Global",
-    roleHero: "Freelancer · CEO & Founder — V2 Labs Global.",
-    roleAbout: "Freelancer & CEO & Founder at V2 Labs Global.",
-    roleLeadership: "CEO & Co-Founder",
+    roleHero: "Full-Stack Developer · Founder of V2 Labs Global",
+    roleAbout: "Full-stack developer and founder of V2 Labs Global.",
+    roleLeadership: "CEO & Founder",
     url: "https://v2labsglobal.com",
   },
   instagram: {
@@ -43,7 +72,7 @@ export const siteConfig = {
   education: {
     degree: "BSc Information Technology",
     college: "KES Shroff College",
-    focus: "Software Development, SaaS and AI-powered applications",
+    focus: "Full-stack software, SaaS architecture, and applied AI systems",
   },
   navItems: [
     { label: "Home", href: "/" },
@@ -55,20 +84,26 @@ export const siteConfig = {
   ] satisfies NavItem[],
   /**
    * Editable social & contact configuration.
-   * Replace the empty `href` strings with your verified profile URLs and email address.
+   * Replace empty `href` strings with verified profile URLs.
    */
   socialLinks: [
     {
       id: "linkedin",
       label: "LinkedIn",
       href: "",
-      displayValue: "Configure LinkedIn URL in data/site.ts",
+      displayValue: "[ADD LINKEDIN URL]",
     },
     {
       id: "github",
       label: "GitHub",
       href: "",
-      displayValue: "Configure GitHub URL in data/site.ts",
+      displayValue: "[ADD GITHUB URL]",
+    },
+    {
+      id: "whatsapp",
+      label: "WhatsApp",
+      href: "https://wa.me/919022641867",
+      displayValue: "+91 9022641867",
     },
     {
       id: "instagram",
@@ -79,8 +114,8 @@ export const siteConfig = {
     {
       id: "email",
       label: "Email",
-      href: "mailto:vandandarji13@gmail.com",
-      displayValue: "vandandarji13@gmail.com",
+      href: getContactEmailHref(),
+      displayValue: primaryEmail,
     },
   ] satisfies SocialLink[],
 };

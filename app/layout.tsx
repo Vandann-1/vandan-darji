@@ -25,17 +25,21 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  alternates: {
+    canonical: "/",
+  },
   keywords: [
+    "full-stack developer",
+    "Next.js developer for hire",
+    "Django developer",
+    "AI integration developer",
+    "MVP development for startups",
+    "e-commerce development",
+    "freelance web developer India",
     "Vandan Darji",
-    "Full-Stack Developer",
-    "Entrepreneur",
     "V2 Labs Global",
-    "Next.js Developer",
-    "Django Developer",
-    "SaaS Architecture",
-    "AI Applications",
   ],
-  authors: [{ name: siteConfig.name }],
+  authors: [{ name: siteConfig.name, url: siteConfig.siteUrl }],
   creator: siteConfig.name,
   openGraph: {
     type: "website",
@@ -44,16 +48,91 @@ export const metadata: Metadata = {
     title: siteConfig.title,
     description: siteConfig.description,
     siteName: siteConfig.name,
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1376,
+        height: 768,
+        alt: "Vandan Darji — Full-Stack Developer & Founder of V2 Labs Global",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
+    images: [siteConfig.ogImage],
   },
   robots: {
     index: true,
     follow: true,
   },
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteConfig.siteUrl}/#website`,
+      url: siteConfig.siteUrl,
+      name: siteConfig.name,
+      description: siteConfig.description,
+      inLanguage: "en",
+      publisher: { "@id": `${siteConfig.siteUrl}/#person` },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteConfig.siteUrl}/#organization`,
+      name: siteConfig.company.name,
+      url: siteConfig.company.url,
+      founder: { "@id": `${siteConfig.siteUrl}/#person` },
+    },
+    {
+      "@type": "Person",
+      "@id": `${siteConfig.siteUrl}/#person`,
+      name: siteConfig.name,
+      url: siteConfig.siteUrl,
+      image: `${siteConfig.siteUrl}/images/vandan-about-portrait.jpg`,
+      jobTitle: "Full-Stack Developer & CEO/Founder",
+      worksFor: { "@id": `${siteConfig.siteUrl}/#organization` },
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: siteConfig.education.college,
+      },
+      knowsAbout: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Python",
+        "Django",
+        "Django REST Framework",
+        "PostgreSQL",
+        "AI Integrations",
+        "LangChain",
+        "E-commerce Development",
+        "MVP Development",
+      ],
+      sameAs: [siteConfig.company.url, siteConfig.instagram.url],
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${siteConfig.siteUrl}/#service`,
+      name: `${siteConfig.name} — Full-Stack & AI Development`,
+      url: siteConfig.siteUrl,
+      image: `${siteConfig.siteUrl}${siteConfig.ogImage}`,
+      telephone: siteConfig.phone.display,
+      provider: { "@id": `${siteConfig.siteUrl}/#person` },
+      areaServed: ["US", "GB", "CA", "AU", "AE", "EU"],
+      serviceType: [
+        "MVP Development for Startups",
+        "Next.js Web Application Development",
+        "Django Backend & API Engineering",
+        "E-commerce Development",
+        "AI Integration & LLM Workflows",
+      ],
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -64,6 +143,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.variable} ${manrope.variable}`}>
       <body className="min-h-screen flex flex-col bg-[#F4F4F2] text-[#171717] antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

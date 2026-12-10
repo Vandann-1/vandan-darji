@@ -23,9 +23,10 @@ export async function POST(request: Request) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       errors.email = "Please enter a valid email address.";
     }
-    if (subject.length < 3) errors.subject = "Please provide a short subject.";
+    if (subject.length < 3) errors.subject = "Please enter a brief project subject.";
     if (message.length < 10) {
-      errors.message = "Please share at least 10 characters about your inquiry.";
+      errors.message =
+        "Please share at least 10 characters about your project scope or timeline.";
     }
 
     if (Object.keys(errors).length > 0) {
@@ -40,8 +41,8 @@ export async function POST(request: Request) {
 
     const channelLabel =
       enquiryType === "v2labs"
-        ? "V2 Labs Global Business Enquiries"
-        : "Personal Professional Enquiries";
+        ? "V2 Labs Global Studio Inquiry"
+        : "Direct Founder Engineering Inquiry";
 
     // Integration hook: connect your preferred mail provider (e.g., Resend or SMTP) here.
     console.info("[Contact Inquiry]", {
@@ -54,7 +55,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       ok: true,
-      message: `Received under ${channelLabel}. Thank you, ${name} — your inquiry has been logged.`,
+      message: `Thank you, ${name}. Your ${channelLabel.toLowerCase()} has been received — I reply within one business day.`,
     });
   } catch {
     return NextResponse.json(
