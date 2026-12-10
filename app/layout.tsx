@@ -113,7 +113,16 @@ const structuredData = {
         "E-commerce Development",
         "MVP Development",
       ],
-      sameAs: [siteConfig.company.url, siteConfig.instagram.url],
+      sameAs: [
+        siteConfig.company.url,
+        ...siteConfig.socialLinks
+          .filter(
+            (s) =>
+              (s.id === "linkedin" || s.id === "github" || s.id === "instagram") &&
+              s.href.startsWith("http")
+          )
+          .map((s) => s.href),
+      ],
     },
     {
       "@type": "ProfessionalService",

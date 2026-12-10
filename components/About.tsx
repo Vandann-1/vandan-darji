@@ -55,7 +55,7 @@ export function About() {
                 I help founders, startups, and small businesses abroad who need
                 a reliable engineer instead of a large agency. You work directly
                 with me on clear milestones, frequent demos, and a real reply
-                within one business day — backed by [ADD NUMBER] projects
+                within one business day — backed by 25+ projects
                 delivered across e-commerce, food safety, and salon/booking
                 platforms. Book a free 20-min call or request an estimate within
                 24 hours.

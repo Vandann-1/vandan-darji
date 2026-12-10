@@ -89,8 +89,8 @@ export const siteConfig = {
     {
       id: "linkedin",
       label: "LinkedIn",
-      href: "",
-      displayValue: "[ADD LINKEDIN URL]",
+      href: "https://www.linkedin.com/in/vandan-darji-130496m/",
+      displayValue: "vandan-darji-130496m",
     },
     {
       id: "github",

@@ -64,7 +64,7 @@ export function Hero() {
 
           {/* Main Editorial Heading */}
           <h1 className="max-w-[1200px] font-heading text-[clamp(42px,5.9vw,108px)] font-bold leading-[1.01] tracking-[-0.06em] text-[#171717]">
-            <span>Shipping </span>
+            <span>I turn </span>
 
             {/* Inline Blue Electric Bolt Icon */}
             <svg
@@ -98,7 +98,7 @@ export function Hero() {
                 aria-hidden="true"
                 className="absolute inset-x-0 inset-y-[0.04em] -rotate-1 bg-[#70A0F5]"
               />
-              <span className="relative z-10 px-2">scalable</span>
+              <span className="relative z-10 px-2">ambitious</span>
             </span>
 
             <br />
@@ -118,7 +118,7 @@ export function Hero() {
                 <path d="M24 24L9 37L4 27L24 24Z" fill="#60A5FA" />
                 <path d="M24 24L4 21L9 11L24 24Z" fill="#38BDF8" />
               </svg>
-              <span>MVPs, stores &amp; AI apps.</span>
+              <span>ideas into live software.</span>
             </span>
           </h1>
 
