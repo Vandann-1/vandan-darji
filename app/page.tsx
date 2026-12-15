@@ -13,7 +13,9 @@ import { faqData } from "@/data/faq";
 import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: siteConfig.title,
+  title: {
+    absolute: siteConfig.title,
+  },
   description: siteConfig.description,
   alternates: {
     canonical: "/",

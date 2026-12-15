@@ -11,12 +11,14 @@ import {
   getContactEmailHref,
   isExternalBookingConfigured,
 } from "@/data/site";
+import { buttonStyles } from "@/components/buttonStyles";
 
 const OVERLAY_LINKS = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Work", href: "/projects" },
+  { label: "Guides", href: "/guides" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -84,7 +86,7 @@ export function Navbar() {
                 href={getBookingHref()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden md:flex h-14 items-center gap-2.5 rounded-xl bg-[#70A0F5] px-6 text-sm font-semibold text-[#171717] shadow-sm transition hover:bg-[#5A8DEE]"
+                className={`hidden md:inline-flex ${buttonStyles.primary}`}
               >
                 <span
                   className="text-base font-bold leading-none"
@@ -97,7 +99,7 @@ export function Navbar() {
             ) : (
               <Link
                 href={getBookingHref()}
-                className="hidden md:flex h-14 items-center gap-2.5 rounded-xl bg-[#70A0F5] px-6 text-sm font-semibold text-[#171717] shadow-sm transition hover:bg-[#5A8DEE]"
+                className={`hidden md:inline-flex ${buttonStyles.primary}`}
               >
                 <span
                   className="text-base font-bold leading-none"

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { buttonStyles } from "@/components/buttonStyles";
 import { IdeaToLaunch } from "@/components/IdeaToLaunch";
 import {
   siteConfig,
@@ -7,9 +9,9 @@ import {
   isExternalBookingConfigured,
 } from "@/data/site";
 
-const contactTitle = "Hire & Contact";
+const contactTitle = "Hire Next.js, Django & AI Developer";
 const contactDescription =
-  "Book a free 20-minute call or request a 24-hour project estimate for Next.js, Django, MVP, e-commerce, or AI development.";
+  "Book a free 20-minute discovery call or request a 24-hour fixed-milestone estimate for Next.js, Django, MVP, e-commerce, or AI development.";
 
 export const metadata: Metadata = {
   title: contactTitle,
@@ -32,12 +34,30 @@ export const metadata: Metadata = {
   },
 };
 
+const contactStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  name: contactTitle,
+  description: contactDescription,
+  url: `${siteConfig.siteUrl}/contact`,
+  mainEntity: { "@id": `${siteConfig.siteUrl}/#person` },
+};
+
 export default function ContactPage() {
   const bookingHref = getBookingHref();
   const externalBooking = isExternalBookingConfigured();
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(contactStructuredData),
+        }}
+      />
+      <div className="mx-auto max-w-[1340px] px-5 pt-8 sm:px-8 lg:px-12">
+        <Breadcrumbs items={[{ label: "Contact", href: "/contact" }]} />
+      </div>
       <IdeaToLaunch asPageHero />
 
       <section className="border-b border-[#E4E4E2] bg-[#F4F4F2]">
@@ -45,7 +65,7 @@ export default function ContactPage() {
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#666666]">
-                DIRECT CHANNELS &amp; AVAILABILITY
+                DIRECT CHANNELS &amp; AVAILABILITY · {siteConfig.location.display.toUpperCase()}
               </p>
               <p className="mt-2 text-sm sm:text-base text-[#171717]">
                 Full-Stack Developer · Founder of{" "}
@@ -72,7 +92,7 @@ export default function ContactPage() {
                   href={bookingHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#171717] bg-[#70A0F5] px-4 py-2.5 text-sm font-semibold text-[#171717] transition-colors hover:bg-[#DBEAFE]"
+                  className={buttonStyles.primaryCompact}
                 >
                   <span>Book a free 20-min call</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -81,7 +101,7 @@ export default function ContactPage() {
 
               <a
                 href={siteConfig.phone.href}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#E4E4E2] bg-[#FFFFFF] px-4 py-2.5 text-sm font-semibold text-[#171717] transition-colors hover:border-[#70A0F5] hover:bg-[#DBEAFE]"
+                className={buttonStyles.secondaryCompact}
               >
                 <span>{siteConfig.phone.display}</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -91,7 +111,7 @@ export default function ContactPage() {
                 href={siteConfig.company.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#E4E4E2] bg-[#FFFFFF] px-4 py-2.5 text-sm font-semibold text-[#171717] transition-colors hover:border-[#70A0F5] hover:bg-[#DBEAFE]"
+                className={buttonStyles.secondaryCompact}
               >
                 <span>V2 Labs Global</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -107,7 +127,7 @@ export default function ContactPage() {
                     rel={
                       social.id === "email" ? undefined : "noopener noreferrer"
                     }
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#E4E4E2] bg-[#FFFFFF] px-4 py-2.5 text-sm font-semibold text-[#171717] transition-colors hover:border-[#70A0F5] hover:bg-[#DBEAFE]"
+                    className={buttonStyles.secondaryCompact}
                   >
                     <span>
                       {social.label}

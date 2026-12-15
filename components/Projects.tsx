@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { projectsData, type ProjectItem } from "@/data/projects";
+import { buttonStyles } from "@/components/buttonStyles";
 import { MotionReveal } from "./MotionReveal";
 
 interface ProjectsProps {
@@ -72,11 +73,11 @@ export function Projects({ showFilters = false, limit }: ProjectsProps) {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSelectedCategory(category)}
-                  className={`px-4 py-2 text-xs font-semibold uppercase tracking-wider border transition-colors ${
+                  className={
                     active
-                      ? "bg-[#70A0F5] text-[#171717] border-[#171717]"
-                      : "bg-[#F4F4F2] text-[#666666] border-[#E4E4E2] hover:border-[#171717] hover:text-[#171717]"
-                  }`}
+                      ? `${buttonStyles.primaryCompact} text-xs uppercase tracking-wider`
+                      : `${buttonStyles.secondaryCompact} text-xs uppercase tracking-wider text-[#666666] hover:text-[#171717]`
+                  }
                 >
                   {category}
                 </button>
@@ -187,7 +188,7 @@ export function Projects({ showFilters = false, limit }: ProjectsProps) {
           <div className="mt-10 flex justify-start">
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 border border-[#171717] bg-[#70A0F5] px-6 py-3.5 text-sm font-semibold text-[#171717] transition-colors hover:bg-[#DBEAFE]"
+              className={buttonStyles.primary}
             >
               <span>View All Case Studies</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

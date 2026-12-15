@@ -8,6 +8,7 @@ import {
   getBookingHref,
   isExternalBookingConfigured,
 } from "@/data/site";
+import { buttonStyles } from "@/components/buttonStyles";
 
 export function Hero() {
   const bookingHref = getBookingHref();
@@ -57,13 +58,14 @@ export function Hero() {
           className="w-full max-w-[1250px]"
         >
           {/* Eyebrow */}
-          <p className="mb-5 text-xl font-medium tracking-tight text-[#171717] md:text-[28px]">
+          <p className="mb-5 text-lg font-medium tracking-tight text-[#171717] md:text-[26px]">
             Hello, I&apos;m{" "}
-            <span className="text-[#8C8C8A]">{siteConfig.name}</span>
+            <span className="text-[#8C8C8A]">{siteConfig.name}</span>{" "}
+            <span className="text-[#666666]">· Full-Stack Developer</span>
           </p>
 
           {/* Main Editorial Heading */}
-          <h1 className="max-w-[1200px] font-heading text-[clamp(42px,5.9vw,108px)] font-bold leading-[1.01] tracking-[-0.06em] text-[#171717]">
+          <h1 className="max-w-[1200px] font-heading text-[clamp(38px,5.3vw,96px)] font-bold leading-[1.03] tracking-[-0.055em] text-[#171717]">
             <span>I turn </span>
 
             {/* Inline Blue Electric Bolt Icon */}
@@ -118,7 +120,7 @@ export function Hero() {
                 <path d="M24 24L9 37L4 27L24 24Z" fill="#60A5FA" />
                 <path d="M24 24L4 21L9 11L24 24Z" fill="#38BDF8" />
               </svg>
-              <span>ideas into live software.</span>
+              <span>ideas into Next.js, Django &amp; AI software.</span>
             </span>
           </h1>
 
@@ -181,7 +183,7 @@ export function Hero() {
                 href={bookingHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-[58px] sm:h-[70px] w-full sm:w-auto items-center justify-center gap-3 rounded-xl bg-[#191919] px-7 text-base font-semibold text-[#FFFFFF] whitespace-nowrap transition duration-300 hover:-translate-y-1 hover:bg-black"
+                className={`${buttonStyles.primary} w-full sm:w-auto px-7 whitespace-nowrap`}
               >
                 <svg
                   width="20"
@@ -191,15 +193,15 @@ export function Hero() {
                   aria-hidden="true"
                   className="shrink-0"
                 >
-                  <path d="M2 4L10 20L15 10L12 4H2Z" fill="#70A0F5" />
-                  <path d="M13 4L18 14L26 4H13Z" fill="#93C5FD" />
+                  <path d="M2 4L10 20L15 10L12 4H2Z" fill="#171717" />
+                  <path d="M13 4L18 14L26 4H13Z" fill="#FFFFFF" />
                 </svg>
                 <span>Book a free 20-min call</span>
               </a>
             ) : (
               <Link
                 href={bookingHref}
-                className="flex h-[58px] sm:h-[70px] w-full sm:w-auto items-center justify-center gap-3 rounded-xl bg-[#191919] px-7 text-base font-semibold text-[#FFFFFF] whitespace-nowrap transition duration-300 hover:-translate-y-1 hover:bg-black"
+                className={`${buttonStyles.primary} w-full sm:w-auto px-7 whitespace-nowrap`}
               >
                 <svg
                   width="20"
@@ -209,8 +211,8 @@ export function Hero() {
                   aria-hidden="true"
                   className="shrink-0"
                 >
-                  <path d="M2 4L10 20L15 10L12 4H2Z" fill="#70A0F5" />
-                  <path d="M13 4L18 14L26 4H13Z" fill="#93C5FD" />
+                  <path d="M2 4L10 20L15 10L12 4H2Z" fill="#171717" />
+                  <path d="M13 4L18 14L26 4H13Z" fill="#FFFFFF" />
                 </svg>
                 <span>Book a free 20-min call</span>
               </Link>
@@ -218,7 +220,7 @@ export function Hero() {
 
             <Link
               href="/projects"
-              className="flex h-[58px] sm:h-[70px] w-full sm:w-auto items-center justify-center gap-3 rounded-xl bg-[#FFFFFF] px-7 text-base font-semibold text-[#171717] whitespace-nowrap shadow-sm border border-[#E4E4E2] transition duration-300 hover:-translate-y-1 hover:shadow-md"
+              className={`${buttonStyles.secondary} w-full sm:w-auto px-7 whitespace-nowrap`}
             >
               <span>View Case Studies</span>
               <span

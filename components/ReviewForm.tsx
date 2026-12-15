@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { CheckCircle2, Loader2, Star } from "lucide-react";
+import { buttonStyles } from "@/components/buttonStyles";
 
 const WEB3FORMS_ACCESS_KEY = "aca39f5b-7e3f-4809-a9ab-42b258d95978";
 const MAX_REVIEW_WORDS = 100;
@@ -276,7 +277,7 @@ export function ReviewForm({ onSubmitted }: ReviewFormProps) {
       <button
         type="submit"
         disabled={isSending || overWordLimit}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#70A0F5] px-6 py-3.5 text-sm font-semibold text-[#171717] transition-colors hover:bg-[#5A8DEE] disabled:opacity-60 disabled:cursor-not-allowed"
+        className={`${buttonStyles.primary} w-full`}
       >
         {isSending ? (
           <>

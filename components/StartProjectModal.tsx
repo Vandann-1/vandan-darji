@@ -3,6 +3,7 @@
 import { useState, useEffect, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, X } from "lucide-react";
+import { buttonStyles } from "@/components/buttonStyles";
 
 const PROJECT_WEB3FORMS_KEY = "67695940-06b2-479c-92c3-d08e37e43b21";
 const TOTAL_STEPS = 6;
@@ -220,7 +221,7 @@ export function StartProjectModal({ open, onClose }: StartProjectModalProps) {
                 type="button"
                 onClick={handleClose}
                 aria-label="Close project form"
-                className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#171717] bg-[#FFFFFF] text-[#171717] shadow-[2px_2px_0px_#171717] transition hover:bg-[#F4F4F2]"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E4E4E2] bg-[#FFFFFF] text-[#171717] shadow-sm transition hover:bg-[#F4F4F2]"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -339,11 +340,11 @@ export function StartProjectModal({ open, onClose }: StartProjectModalProps) {
                           type="button"
                           onClick={() => toggleService(service)}
                           aria-pressed={active}
-                          className={`rounded-full border-[1.5px] border-[#171717] px-4 py-2.5 text-sm font-semibold transition-all ${
+                          className={
                             active
-                              ? "bg-[#2563EB] text-[#FFFFFF] shadow-[2px_2px_0px_#171717]"
-                              : "bg-[#FFFFFF] text-[#171717] hover:bg-[#DBEAFE]/60"
-                          }`}
+                              ? buttonStyles.primaryCompact
+                              : buttonStyles.secondaryCompact
+                          }
                         >
                           {service}
                         </button>
@@ -383,7 +384,7 @@ export function StartProjectModal({ open, onClose }: StartProjectModalProps) {
                   <button
                     type="submit"
                     disabled={isSending}
-                    className="flex w-full items-center justify-center gap-2 rounded-full border-2 border-[#171717] bg-[#2563EB] px-6 py-4 text-sm font-extrabold uppercase tracking-wider text-[#FFFFFF] shadow-[3px_3px_0px_#171717] transition hover:bg-[#1D4ED8] active:translate-y-0.5 disabled:opacity-60"
+                    className={`${buttonStyles.primary} w-full`}
                   >
                     {isSending ? (
                       <>
@@ -441,7 +442,7 @@ export function StartProjectModal({ open, onClose }: StartProjectModalProps) {
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="inline-flex items-center justify-center rounded-full border-2 border-[#171717] bg-[#2563EB] px-7 py-3 text-sm font-bold uppercase tracking-wider text-[#FFFFFF] shadow-[3px_3px_0px_#171717] transition hover:bg-[#1D4ED8]"
+                  className={buttonStyles.primary}
                 >
                   Done
                 </button>

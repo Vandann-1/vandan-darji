@@ -1,5 +1,6 @@
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { experienceData } from "@/data/experience";
+import { buttonStyles } from "@/components/buttonStyles";
 import { MotionReveal } from "./MotionReveal";
 
 export function Experience() {
@@ -77,7 +78,7 @@ export function Experience() {
                     href={featured.ctaHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-[#70A0F5] px-6 py-3.5 text-sm font-semibold text-[#171717] border border-[#171717] transition-colors hover:bg-[#DBEAFE]"
+                    className={buttonStyles.primary}
                   >
                     <span>{featured.ctaLabel}</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

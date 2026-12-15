@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Manrope } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { siteConfig } from "@/data/site";
+import { servicesData } from "@/data/services";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
@@ -30,12 +32,14 @@ export const metadata: Metadata = {
   },
   keywords: [
     "full-stack developer",
-    "Next.js developer for hire",
-    "Django developer",
+    "freelance Next.js developer",
+    "Next.js Django developer",
     "AI integration developer",
-    "MVP development for startups",
-    "e-commerce development",
-    "freelance web developer India",
+    "LangChain RAG developer",
+    "startup MVP development",
+    "custom SaaS CRM developer",
+    "Next.js e-commerce development",
+    "freelance web developer Mumbai India",
     "Vandan Darji",
     "V2 Labs Global",
   ],
@@ -53,7 +57,7 @@ export const metadata: Metadata = {
         url: siteConfig.ogImage,
         width: 1376,
         height: 768,
-        alt: "Vandan Darji — Full-Stack Developer & Founder of V2 Labs Global",
+        alt: "Vandan Darji — Freelance Next.js, Django & AI Full-Stack Developer",
       },
     ],
   },
@@ -67,6 +71,13 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+};
+
+const localAddress = {
+  "@type": "PostalAddress",
+  addressLocality: siteConfig.location.city,
+  addressRegion: siteConfig.location.region,
+  addressCountry: siteConfig.location.country,
 };
 
 const structuredData = {
@@ -86,15 +97,23 @@ const structuredData = {
       "@id": `${siteConfig.siteUrl}/#organization`,
       name: siteConfig.company.name,
       url: siteConfig.company.url,
+      email: siteConfig.email,
+      address: localAddress,
+      areaServed: ["IN", "US", "GB", "CA", "AU", "AE", "EU"],
       founder: { "@id": `${siteConfig.siteUrl}/#person` },
     },
     {
       "@type": "Person",
       "@id": `${siteConfig.siteUrl}/#person`,
       name: siteConfig.name,
+      alternateName: "Vandan Darji Developer",
       url: siteConfig.siteUrl,
+      email: siteConfig.email,
+      telephone: siteConfig.phone.display,
       image: `${siteConfig.siteUrl}/images/vandan-about-portrait.jpg`,
-      jobTitle: "Full-Stack Developer & CEO/Founder",
+      jobTitle: "Freelance Full-Stack Developer (Next.js, Django, AI) & Founder",
+      description: siteConfig.description,
+      address: localAddress,
       worksFor: { "@id": `${siteConfig.siteUrl}/#organization` },
       alumniOf: {
         "@type": "CollegeOrUniversity",
@@ -110,8 +129,11 @@ const structuredData = {
         "PostgreSQL",
         "AI Integrations",
         "LangChain",
+        "Retrieval-Augmented Generation (RAG)",
         "E-commerce Development",
-        "MVP Development",
+        "Startup MVP Development",
+        "SaaS Architecture",
+        "Technical SEO",
       ],
       sameAs: [
         siteConfig.company.url,
@@ -127,12 +149,14 @@ const structuredData = {
     {
       "@type": "ProfessionalService",
       "@id": `${siteConfig.siteUrl}/#service`,
-      name: `${siteConfig.name} — Full-Stack & AI Development`,
+      name: `${siteConfig.name} — Full-Stack Next.js, Django & AI Development`,
       url: siteConfig.siteUrl,
       image: `${siteConfig.siteUrl}${siteConfig.ogImage}`,
+      email: siteConfig.email,
       telephone: siteConfig.phone.display,
+      address: localAddress,
       provider: { "@id": `${siteConfig.siteUrl}/#person` },
-      areaServed: ["US", "GB", "CA", "AU", "AE", "EU"],
+      areaServed: ["IN", "US", "GB", "CA", "AU", "AE", "EU"],
       serviceType: [
         "MVP Development for Startups",
         "Next.js Web Application Development",
@@ -140,6 +164,19 @@ const structuredData = {
         "E-commerce Development",
         "AI Integration & LLM Workflows",
       ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Full-Stack & AI Engineering Services",
+        itemListElement: servicesData.items.map((item) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: item.title,
+            description: item.shortDescription,
+            url: `${siteConfig.siteUrl}/services#${item.slug}`,
+          },
+        })),
+      },
     },
   ],
 };
@@ -149,9 +186,27 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { gaMeasurementId, gtmContainerId } = siteConfig.analytics;
+
   return (
     <html lang="en" className={`${geistSans.variable} ${manrope.variable}`}>
       <body className="min-h-screen flex flex-col bg-[#F4F4F2] text-[#171717] antialiased">
+        {gtmContainerId && (
+          <Script id="gtm-loader" strategy="afterInteractive">
+            {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmContainerId}');`}
+          </Script>
+        )}
+        {gaMeasurementId && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-config" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaMeasurementId}');`}
+            </Script>
+          </>
+        )}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

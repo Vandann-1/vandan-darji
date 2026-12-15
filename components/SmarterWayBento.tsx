@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Check, CheckCircle2, Zap } from "lucide-react";
 import { projectsData } from "@/data/projects";
 import { siteConfig } from "@/data/site";
+import { buttonStyles } from "@/components/buttonStyles";
 import { MotionReveal } from "./MotionReveal";
 
 export function SmarterWayBento() {
@@ -309,7 +310,7 @@ export function SmarterWayBento() {
               <div className="relative z-10 mt-7">
                 <Link
                   href="/contact"
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#FFFFFF] px-5 py-3.5 text-sm font-semibold text-[#171717] shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                  className={`${buttonStyles.secondary} w-full border-0`}
                 >
                   <Zap className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
                   <span>Get a project estimate within 24 hours</span>

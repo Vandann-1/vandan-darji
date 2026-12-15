@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { buttonStyles } from "@/components/buttonStyles";
 
 export default function NotFound() {
   return (
@@ -18,7 +19,7 @@ export default function NotFound() {
         <div className="pt-2">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 border border-[#171717] bg-[#70A0F5] px-5 py-3 text-sm font-semibold text-[#171717] transition-colors hover:bg-[#DBEAFE]"
+            className={buttonStyles.primary}
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Back to Home</span>

@@ -18,8 +18,10 @@ const rawSiteUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://vandandarji.online";
 const primaryEmail =
   process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@vandandarji.online";
-const bookingUrl =
-  process.env.NEXT_PUBLIC_BOOKING_URL || "[ADD CALENDLY/CAL.COM URL]";
+const bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL || "";
+const githubUrl = process.env.NEXT_PUBLIC_GITHUB_URL || "";
+const gaMeasurementId = process.env.NEXT_PUBLIC_GA_ID || "";
+const gtmContainerId = process.env.NEXT_PUBLIC_GTM_ID || "";
 
 export function getContactEmailHref(): string {
   return `mailto:${primaryEmail}`;
@@ -36,9 +38,9 @@ export function isExternalBookingConfigured(): boolean {
 export const siteConfig = {
   name: "Vandan Darji",
   wordmark: "VANDAN DARJI",
-  title: "Vandan Darji | Next.js, Django & AI Full-Stack Developer",
+  title: "Freelance Next.js, Django & AI Developer | Vandan Darji",
   description:
-    "Full-stack developer (Next.js, Django, AI integrations) helping founders and businesses ship MVPs, e-commerce and AI-powered products fast.",
+    "Hire Vandan Darji, full-stack Next.js, Django & AI engineer. Ship startup MVPs, custom SaaS, e-commerce & LLM workflows fast. Get a 24h project estimate.",
   tagline: "Next.js · Django · AI Integrations",
   brandHeadline: "Ship production software without agency overhead.",
   footerTagline: "Full-stack engineering for founders and growing teams.",
@@ -47,9 +49,19 @@ export const siteConfig = {
   ogImage: "/images/trusted-founders-bg.jpg",
   email: primaryEmail,
   bookingUrl,
+  analytics: {
+    gaMeasurementId,
+    gtmContainerId,
+  },
+  location: {
+    city: "Mira Bhayandar",
+    region: "Mumbai, Maharashtra",
+    country: "IN",
+    display: "Mumbai, India · Working Worldwide",
+  },
   availability: {
-    timezoneOverlap: "[ADD TIMEZONE OVERLAP]",
-    paymentMethods: "[ADD: Wise / PayPal / Stripe]",
+    timezoneOverlap: "US, UK/EU & IST business hours",
+    paymentMethods: "international bank transfer, cards, and milestone invoicing",
     replySla: "Within 1 business day",
   },
   company: {
@@ -78,12 +90,12 @@ export const siteConfig = {
     { label: "About", href: "/about" },
     { label: "Services", href: "/services" },
     { label: "Projects", href: "/projects" },
-    { label: "Experience", href: "/#experience" },
+    { label: "Guides", href: "/guides" },
     { label: "Contact", href: "/contact" },
   ] satisfies NavItem[],
   /**
    * Configurable social & contact details.
-   * Replace empty `href` strings with verified profile URLs.
+   * Empty `href` entries are omitted automatically from rendered link lists.
    */
   socialLinks: [
     {
@@ -95,8 +107,8 @@ export const siteConfig = {
     {
       id: "github",
       label: "GitHub",
-      href: "",
-      displayValue: "[ADD GITHUB URL]",
+      href: githubUrl,
+      displayValue: githubUrl ? "GitHub" : "Available on request",
     },
     {
       id: "whatsapp",

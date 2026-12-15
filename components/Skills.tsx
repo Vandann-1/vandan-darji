@@ -6,7 +6,7 @@ export function Skills() {
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="hidden md:block border-b border-[#E4E4E2] bg-[#F4F4F2]"
+      className="border-b border-[#E4E4E2] bg-[#F4F4F2]"
     >
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
         <MotionReveal>

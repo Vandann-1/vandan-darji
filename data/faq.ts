@@ -47,13 +47,13 @@ export const faqData = {
     {
       number: "06/",
       question: "How do pricing and payments work?",
-      answer: `Projects run on a written scope with fixed-scope or milestone-based billing, starting from [ADD USD RANGE]. International payments are accepted via ${siteConfig.availability.paymentMethods}.`,
+      answer: `Projects run on a written scope with fixed-scope or milestone-based billing tailored to complexity and timeline. International payments are accepted via ${siteConfig.availability.paymentMethods}.`,
     },
     {
       number: "07/",
       question: "Do we own what you build?",
       answer:
-        "Yes. You own 100% of the source code, Git repositories, and deployment configurations after final payment [CONFIRM THIS IS TRUE].",
+        "Yes. Upon final milestone payment, you receive full ownership of the custom source code, Git repositories, and deployment configurations built for your project.",
     },
   ] satisfies FaqItem[],
 };

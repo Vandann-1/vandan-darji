@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Layers } from "lucide-react";
 import { siteConfig } from "@/data/site";
+import { buttonStyles } from "@/components/buttonStyles";
 import { MotionReveal } from "./MotionReveal";
 import { StartProjectModal } from "./StartProjectModal";
 
@@ -56,9 +57,9 @@ export function IdeaToLaunch({ asPageHero = false }: IdeaToLaunchProps) {
               <button
                 type="button"
                 onClick={() => setWizardOpen(true)}
-                className="inline-flex h-14 items-center gap-3 rounded-xl bg-[#191919] px-6 text-sm font-semibold text-[#FFFFFF] transition duration-300 hover:-translate-y-0.5 hover:bg-black"
+                className={buttonStyles.primary}
               >
-                <Layers className="h-4 w-4 text-[#70A0F5]" aria-hidden="true" />
+                <Layers className="h-4 w-4 text-[#171717]" aria-hidden="true" />
                 <span>Get a project estimate within 24 hours</span>
               </button>
             </div>

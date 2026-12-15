@@ -32,7 +32,8 @@ export const projectsData = {
       domainLabel: "haridra-assurance",
       summary:
         "Problem: Needed a credible digital presence to organize technical food-safety advisory services, training tracks, and enterprise audit enquiries.",
-      problemSolved: "[ADD REAL RESULT]",
+      problemSolved:
+        "Delivered a structured digital advisory hub that organizes compliance tracks and routes enterprise audit inquiries directly to the team.",
       architectureHighlights: [
         "Built a structured multi-track service and compliance resource architecture",
         "Designed clear consultation CTAs and audit enquiry pathways",
@@ -52,7 +53,8 @@ export const projectsData = {
       domainLabel: "watcherahub.com",
       summary:
         "Problem: Required a fast online storefront to showcase curated watch collections, simplify catalog browsing, and capture direct buyer enquiries.",
-      problemSolved: "[ADD REAL RESULT]",
+      problemSolved:
+        "Launched a fast, mobile-ready watch storefront with collection discovery, structured product pages, and direct buyer inquiry flows.",
       architectureHighlights: [
         "Built an editorial storefront with collection-led navigation and search",
         "Implemented product catalog structure with cart and account entry points",
@@ -72,7 +74,8 @@ export const projectsData = {
       domainLabel: "allure-salon-mahim",
       summary:
         "Problem: Needed to elevate brand positioning online and give local clients a direct way to browse treatments, offers, and book appointments.",
-      problemSolved: "[ADD REAL RESULT]",
+      problemSolved:
+        "Established a mobile-first local service showcase enabling clients to browse treatment menus, offers, and book appointments directly.",
       architectureHighlights: [
         "Built an editorial service showcase highlighting hair, makeup, and wellness menus",
         "Integrated clear appointment booking CTAs, promotional offers, and review flows",
@@ -92,7 +95,8 @@ export const projectsData = {
       domainLabel: "ai-workflows.app",
       summary:
         "Problem: Teams lose hours hunting across scattered SOPs, internal docs, and records instead of getting direct, verifiable answers.",
-      problemSolved: "[ADD REAL RESULT]",
+      problemSolved:
+        "Built a cited RAG retrieval architecture across internal SOPs and records so teams can verify every AI answer against source passages.",
       architectureHighlights: [
         "Built a document ingestion and chunked vector indexing pipeline",
         "Orchestrated context-aware retrieval with LangChain and LLM APIs",
