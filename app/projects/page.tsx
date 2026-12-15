@@ -11,9 +11,9 @@ import {
   isExternalBookingConfigured,
 } from "@/data/site";
 
-const projectsTitle = "Next.js, E-Commerce & AI Case Studies";
+const projectsTitle = "Web, E-Commerce, SaaS & AI Case Studies";
 const projectsDescription =
-  "Explore production Next.js, Django, e-commerce & RAG AI case studies shipped by Vandan Darji and V2 Labs Global across SaaS and local businesses.";
+  "Explore production web platforms, custom SaaS, e-commerce storefronts & AI case studies shipped by Vandan Darji and V2 Labs Global.";
 
 export const metadata: Metadata = {
   title: projectsTitle,
@@ -77,7 +77,7 @@ export default function ProjectsPage() {
             CASE STUDIES &amp; ARCHITECTURES
           </p>
           <h1 className="mt-3 font-heading text-4xl font-extrabold tracking-tight text-[#171717] sm:text-5xl lg:text-6xl leading-[1.08]">
-            Next.js, E-Commerce &amp; AI{" "}
+            Web, SaaS, E-Commerce &amp; AI{" "}
             <span className="bg-[#DBEAFE] px-2 py-0.5">Case Studies.</span>
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#666666] sm:text-lg">

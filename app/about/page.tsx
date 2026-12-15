@@ -7,9 +7,9 @@ import { Experience } from "@/components/Experience";
 import { Skills } from "@/components/Skills";
 import { siteConfig } from "@/data/site";
 
-const aboutTitle = "About — Freelance Next.js, Django & AI Dev";
+const aboutTitle = "About — Full-Stack Engineer & Founder";
 const aboutDescription =
-  "Meet Vandan Darji, freelance full-stack Next.js, Django & AI developer and founder of V2 Labs Global. Explore 25+ shipped apps, stack & process.";
+  "Meet Vandan Darji, full-stack product engineer and founder of V2 Labs Global. Explore 25+ shipped web, SaaS, e-commerce, and AI builds.";
 
 export const metadata: Metadata = {
   title: aboutTitle,

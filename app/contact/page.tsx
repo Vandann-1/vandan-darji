@@ -9,9 +9,9 @@ import {
   isExternalBookingConfigured,
 } from "@/data/site";
 
-const contactTitle = "Hire Next.js, Django & AI Developer";
+const contactTitle = "Hire Full-Stack & AI Product Engineer";
 const contactDescription =
-  "Book a free 20-minute discovery call or request a 24-hour fixed-milestone estimate for Next.js, Django, MVP, e-commerce, or AI development.";
+  "Book a free 20-minute discovery call or request a 24-hour fixed-milestone estimate for your web app, startup MVP, e-commerce store, or AI build.";
 
 export const metadata: Metadata = {
   title: contactTitle,

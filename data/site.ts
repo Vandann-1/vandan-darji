@@ -38,9 +38,9 @@ export function isExternalBookingConfigured(): boolean {
 export const siteConfig = {
   name: "Vandan Darji",
   wordmark: "VANDAN DARJI",
-  title: "Freelance Next.js, Django & AI Developer | Vandan Darji",
+  title: "Vandan Darji | Full-Stack Web, SaaS & AI Developer",
   description:
-    "Hire Vandan Darji, full-stack Next.js, Django & AI engineer. Ship startup MVPs, custom SaaS, e-commerce & LLM workflows fast. Get a 24h project estimate.",
+    "Full-stack engineer & founder of V2 Labs Global helping startups and businesses ship MVPs, custom SaaS, e-commerce stores, and AI products fast.",
   tagline: "Next.js · Django · AI Integrations",
   brandHeadline: "Ship production software without agency overhead.",
   footerTagline: "Full-stack engineering for founders and growing teams.",

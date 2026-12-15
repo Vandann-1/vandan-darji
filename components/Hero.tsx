@@ -58,14 +58,13 @@ export function Hero() {
           className="w-full max-w-[1250px]"
         >
           {/* Eyebrow */}
-          <p className="mb-5 text-lg font-medium tracking-tight text-[#171717] md:text-[26px]">
+          <p className="mb-5 text-xl font-medium tracking-tight text-[#171717] md:text-[28px]">
             Hello, I&apos;m{" "}
-            <span className="text-[#8C8C8A]">{siteConfig.name}</span>{" "}
-            <span className="text-[#666666]">· Full-Stack Developer</span>
+            <span className="text-[#8C8C8A]">{siteConfig.name}</span>
           </p>
 
           {/* Main Editorial Heading */}
-          <h1 className="max-w-[1200px] font-heading text-[clamp(38px,5.3vw,96px)] font-bold leading-[1.03] tracking-[-0.055em] text-[#171717]">
+          <h1 className="max-w-[1200px] font-heading text-[clamp(42px,5.9vw,108px)] font-bold leading-[1.01] tracking-[-0.06em] text-[#171717]">
             <span>I turn </span>
 
             {/* Inline Blue Electric Bolt Icon */}
@@ -120,16 +119,15 @@ export function Hero() {
                 <path d="M24 24L9 37L4 27L24 24Z" fill="#60A5FA" />
                 <path d="M24 24L4 21L9 11L24 24Z" fill="#38BDF8" />
               </svg>
-              <span>ideas into Next.js, Django &amp; AI software.</span>
+              <span>ideas into live software.</span>
             </span>
           </h1>
 
           {/* Description + Identity Pill */}
           <div className="mt-10 flex flex-wrap items-center gap-8 md:mt-12 md:gap-12">
             <p className="max-w-[440px] text-base leading-[1.65] text-[#666666] md:text-[19px]">
-              Full-stack developer (Next.js, Django, AI integrations) helping
-              founders and businesses ship MVPs, e-commerce and AI-powered
-              products fast.
+              Full-stack product engineer helping founders and businesses ship
+              web platforms, SaaS MVPs, e-commerce stores, and AI products fast.
             </p>
 
             {/* Founder & Venture Pill */}

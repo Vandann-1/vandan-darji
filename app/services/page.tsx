@@ -7,9 +7,9 @@ import { Services } from "@/components/Services";
 import { servicesData } from "@/data/services";
 import { siteConfig } from "@/data/site";
 
-const servicesTitle = "Startup MVP, Next.js, Django & AI Services";
+const servicesTitle = "Full-Stack Web, SaaS, MVP & AI Services";
 const servicesDescription =
-  "Hire a full-stack Next.js, Django & AI developer for startup MVPs, custom SaaS CRMs, e-commerce stores & RAG workflows. Get a 24h estimate.";
+  "Hire a full-stack product engineer for startup MVPs, custom SaaS CRMs, e-commerce storefronts, and AI workflow integrations. Get a 24h estimate.";
 
 export const metadata: Metadata = {
   title: servicesTitle,
@@ -66,13 +66,13 @@ export default function ServicesPage() {
             SERVICES &amp; DELIVERABLES
           </p>
           <h1 className="mt-3 font-heading text-4xl font-extrabold tracking-tight text-[#171717] sm:text-5xl lg:text-6xl leading-[1.08]">
-            Startup MVP, Next.js, Django &amp;{" "}
+            Full-Stack Web, SaaS &amp;{" "}
             <span className="bg-[#70A0F5] px-2 py-0.5">AI Services.</span>
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#666666] sm:text-lg">
             Production web platforms, custom SaaS CRMs, e-commerce storefronts,
-            and RAG-powered AI integrations — engineered directly by Vandan
-            Darji and V2 Labs Global with weekly staging demos.
+            and applied AI integrations — engineered directly by Vandan Darji
+            and V2 Labs Global with weekly staging demos.
           </p>
         </div>
       </section>

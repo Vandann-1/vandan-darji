@@ -6,9 +6,9 @@ import { buttonStyles } from "@/components/buttonStyles";
 import { guidesData } from "@/data/guides";
 import { siteConfig } from "@/data/site";
 
-const guidesTitle = "Next.js, Django, MVP & AI Guides";
+const guidesTitle = "Product Engineering, MVP & AI Guides";
 const guidesDescription =
-  "Practical engineering guides by Vandan Darji covering startup MVP timelines, Next.js + Django SaaS architecture, and cited RAG AI systems.";
+  "Practical engineering guides by Vandan Darji covering startup MVP timelines, scalable SaaS architecture, and cited RAG AI workflows.";
 
 export const metadata: Metadata = {
   title: guidesTitle,
@@ -64,7 +64,7 @@ export default function GuidesPage() {
             ENGINEERING PLAYBOOKS &amp; ARCHITECTURE
           </p>
           <h1 className="mt-3 font-heading text-4xl font-extrabold tracking-tight text-[#171717] sm:text-5xl lg:text-6xl leading-[1.08]">
-            Next.js, Django, MVP &amp;{" "}
+            Product Engineering, MVP &amp;{" "}
             <span className="bg-[#70A0F5] px-2 py-0.5">AI Guides.</span>
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#666666] sm:text-lg">
