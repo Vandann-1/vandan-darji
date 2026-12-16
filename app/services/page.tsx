@@ -7,9 +7,9 @@ import { Services } from "@/components/Services";
 import { servicesData } from "@/data/services";
 import { siteConfig } from "@/data/site";
 
-const servicesTitle = "Full-Stack Web, SaaS, MVP & AI Services";
+const servicesTitle = "Custom Software, Systems, SaaS & Web Services";
 const servicesDescription =
-  "Hire a full-stack product engineer for startup MVPs, custom SaaS CRMs, e-commerce storefronts, and AI workflow integrations. Get a 24h estimate.";
+  "Hire freelance software & systems developer Vandan Darji for custom software, business systems, startup MVPs, SaaS CRMs, e-commerce, and AI integrations.";
 
 export const metadata: Metadata = {
   title: servicesTitle,
@@ -65,7 +65,7 @@ export default function ServicesPage() {
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#666666]">
             SERVICES &amp; DELIVERABLES
           </p>
-          <h1 className="mt-3 font-heading text-4xl font-extrabold tracking-tight text-[#171717] sm:text-5xl lg:text-6xl leading-[1.08]">
+          <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight text-[#171717] sm:text-5xl lg:text-6xl leading-[1.08]">
             Full-Stack Web, SaaS &amp;{" "}
             <span className="bg-[#70A0F5] px-2 py-0.5">AI Services.</span>
           </h1>

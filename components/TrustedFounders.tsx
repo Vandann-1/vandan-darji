@@ -52,7 +52,7 @@ export function TrustedFounders() {
             <div className="relative z-10 max-w-2xl space-y-5">
               <h2
                 id="trusted-founders-heading"
-                className="font-heading text-3xl font-bold tracking-[-0.04em] text-[#FFFFFF] sm:text-5xl lg:text-[3.5rem] leading-[1.06]"
+                className="font-heading text-4xl font-bold tracking-[-0.04em] text-[#FFFFFF] sm:text-[3.25rem] lg:text-[4rem] leading-[1.06]"
               >
                 <span className="relative inline-block mr-2.5">
                   <span

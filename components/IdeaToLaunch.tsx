@@ -28,7 +28,7 @@ export function IdeaToLaunch({ asPageHero = false }: IdeaToLaunchProps) {
             <div className="lg:col-span-7">
               <HeadingTag
                 id="idea-to-launch-heading"
-                className="font-heading text-4xl font-bold tracking-[-0.045em] text-[#171717] sm:text-5xl lg:text-[3.75rem] leading-[1.06]"
+                className="font-heading text-[2.5rem] font-bold tracking-[-0.045em] text-[#171717] sm:text-[3.25rem] lg:text-[4.25rem] leading-[1.06]"
               >
                 <span>From </span>
                 <span className="relative inline-block mx-1">

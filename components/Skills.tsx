@@ -17,7 +17,7 @@ export function Skills() {
               </p>
               <h2
                 id="skills-heading"
-                className="font-heading text-3xl font-extrabold tracking-tight text-[#171717] sm:text-4xl lg:text-5xl leading-[1.1]"
+                className="font-heading text-3xl font-bold tracking-tight text-[#171717] sm:text-4xl lg:text-5xl leading-[1.1]"
               >
                 {skillsData.heading}
               </h2>

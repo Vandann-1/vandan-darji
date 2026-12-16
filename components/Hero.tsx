@@ -9,6 +9,7 @@ import {
   isExternalBookingConfigured,
 } from "@/data/site";
 import { buttonStyles } from "@/components/buttonStyles";
+import { BrandLogo } from "./BrandLogo";
 
 export function Hero() {
   const bookingHref = getBookingHref();
@@ -183,17 +184,13 @@ export function Hero() {
                 rel="noopener noreferrer"
                 className={`${buttonStyles.primary} w-full sm:w-auto px-7 whitespace-nowrap`}
               >
-                <svg
-                  width="20"
-                  height="18"
-                  viewBox="0 0 28 24"
-                  fill="none"
-                  aria-hidden="true"
+                <BrandLogo
+                  width={20}
+                  height={18}
+                  primaryColor="#171717"
+                  secondaryColor="#FFFFFF"
                   className="shrink-0"
-                >
-                  <path d="M2 4L10 20L15 10L12 4H2Z" fill="#171717" />
-                  <path d="M13 4L18 14L26 4H13Z" fill="#FFFFFF" />
-                </svg>
+                />
                 <span>Book a free 20-min call</span>
               </a>
             ) : (
@@ -201,17 +198,13 @@ export function Hero() {
                 href={bookingHref}
                 className={`${buttonStyles.primary} w-full sm:w-auto px-7 whitespace-nowrap`}
               >
-                <svg
-                  width="20"
-                  height="18"
-                  viewBox="0 0 28 24"
-                  fill="none"
-                  aria-hidden="true"
+                <BrandLogo
+                  width={20}
+                  height={18}
+                  primaryColor="#171717"
+                  secondaryColor="#FFFFFF"
                   className="shrink-0"
-                >
-                  <path d="M2 4L10 20L15 10L12 4H2Z" fill="#171717" />
-                  <path d="M13 4L18 14L26 4H13Z" fill="#FFFFFF" />
-                </svg>
+                />
                 <span>Book a free 20-min call</span>
               </Link>
             )}

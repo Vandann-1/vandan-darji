@@ -63,7 +63,7 @@ export default function GuidesPage() {
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#666666]">
             ENGINEERING PLAYBOOKS &amp; ARCHITECTURE
           </p>
-          <h1 className="mt-3 font-heading text-4xl font-extrabold tracking-tight text-[#171717] sm:text-5xl lg:text-6xl leading-[1.08]">
+          <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight text-[#171717] sm:text-5xl lg:text-6xl leading-[1.08]">
             Product Engineering, MVP &amp;{" "}
             <span className="bg-[#70A0F5] px-2 py-0.5">AI Guides.</span>
           </h1>

@@ -6,6 +6,7 @@ import { siteConfig } from "@/data/site";
 import { servicesData } from "@/data/services";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { IntroSplash } from "@/components/IntroSplash";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,7 +17,7 @@ const geistSans = Geist({
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -31,15 +32,18 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   keywords: [
-    "full-stack developer",
+    "freelance software developer",
+    "freelancer Vandan Darji",
+    "custom software developer",
+    "business systems developer",
     "freelance Next.js developer",
     "Next.js Django developer",
+    "custom SaaS CRM developer",
     "AI integration developer",
     "LangChain RAG developer",
     "startup MVP development",
-    "custom SaaS CRM developer",
     "Next.js e-commerce development",
-    "freelance web developer Mumbai India",
+    "freelance software engineer Mumbai India",
     "Vandan Darji",
     "V2 Labs Global",
   ],
@@ -57,7 +61,7 @@ export const metadata: Metadata = {
         url: siteConfig.ogImage,
         width: 1376,
         height: 768,
-        alt: "Vandan Darji — Full-Stack Web, SaaS & AI Product Engineer",
+        alt: "Vandan Darji — Freelance Software, Systems & SaaS Developer",
       },
     ],
   },
@@ -88,6 +92,7 @@ const structuredData = {
       "@id": `${siteConfig.siteUrl}/#website`,
       url: siteConfig.siteUrl,
       name: siteConfig.name,
+      alternateName: ["Vandan Darji — Freelance Software & Systems Developer", "Freelancer Vandan Darji"],
       description: siteConfig.description,
       inLanguage: "en",
       publisher: { "@id": `${siteConfig.siteUrl}/#person` },
@@ -106,12 +111,12 @@ const structuredData = {
       "@type": "Person",
       "@id": `${siteConfig.siteUrl}/#person`,
       name: siteConfig.name,
-      alternateName: "Vandan Darji Developer",
+      alternateName: "Freelancer Vandan Darji",
       url: siteConfig.siteUrl,
       email: siteConfig.email,
       telephone: siteConfig.phone.display,
       image: `${siteConfig.siteUrl}/images/vandan-about-portrait.jpg`,
-      jobTitle: "Full-Stack Product Engineer & Founder",
+      jobTitle: "Freelance Software & Systems Developer",
       description: siteConfig.description,
       address: localAddress,
       worksFor: { "@id": `${siteConfig.siteUrl}/#organization` },
@@ -120,6 +125,8 @@ const structuredData = {
         name: siteConfig.education.college,
       },
       knowsAbout: [
+        "Custom Software Development",
+        "Business Systems Architecture",
         "Next.js",
         "React",
         "TypeScript",
@@ -149,7 +156,7 @@ const structuredData = {
     {
       "@type": "ProfessionalService",
       "@id": `${siteConfig.siteUrl}/#service`,
-      name: `${siteConfig.name} — Full-Stack Web, SaaS & AI Engineering`,
+      name: `${siteConfig.name} — Freelance Software, Systems & SaaS Development`,
       url: siteConfig.siteUrl,
       image: `${siteConfig.siteUrl}${siteConfig.ogImage}`,
       email: siteConfig.email,
@@ -158,6 +165,9 @@ const structuredData = {
       provider: { "@id": `${siteConfig.siteUrl}/#person` },
       areaServed: ["IN", "US", "GB", "CA", "AU", "AE", "EU"],
       serviceType: [
+        "Custom Software Development",
+        "Business Systems & Internal Tools",
+        "SaaS Platform Engineering",
         "MVP Development for Startups",
         "Next.js Web Application Development",
         "Django Backend & API Engineering",
@@ -166,7 +176,7 @@ const structuredData = {
       ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Full-Stack & AI Engineering Services",
+        name: "Freelance Software, Systems & AI Services",
         itemListElement: servicesData.items.map((item) => ({
           "@type": "Offer",
           itemOffered: {
@@ -211,6 +221,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
+        <IntroSplash />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

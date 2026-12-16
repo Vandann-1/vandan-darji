@@ -9,7 +9,7 @@ export default function NotFound() {
         <span className="inline-block bg-[#70A0F5] border border-[#171717] px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#171717]">
           404 — Page Not Found
         </span>
-        <h1 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#171717]">
+        <h1 className="font-heading text-3xl sm:text-4xl font-bold text-[#171717]">
           This route doesn&apos;t exist.
         </h1>
         <p className="text-base text-[#666666] leading-relaxed">

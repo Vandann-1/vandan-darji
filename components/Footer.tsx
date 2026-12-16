@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Instagram, Phone } from "lucide-react";
 import { siteConfig, getContactEmailHref } from "@/data/site";
+import { BrandLogo } from "./BrandLogo";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -23,17 +24,13 @@ export function Footer() {
                 href="/"
                 className="inline-flex items-center gap-3 group"
               >
-                <svg
-                  width="26"
-                  height="22"
-                  viewBox="0 0 28 24"
-                  fill="none"
-                  aria-hidden="true"
-                  className="shrink-0 text-[#FFFFFF] transition-transform duration-200 group-hover:scale-105"
-                >
-                  <path d="M2 4L10 20L15 10L12 4H2Z" fill="currentColor" />
-                  <path d="M13 4L18 14L26 4H13Z" fill="#70A0F5" />
-                </svg>
+                <BrandLogo
+                  width={26}
+                  height={22}
+                  primaryColor="#FFFFFF"
+                  secondaryColor="#70A0F5"
+                  className="shrink-0 transition-transform duration-200 group-hover:scale-105"
+                />
                 <span className="font-heading text-xl font-bold tracking-tight text-[#FFFFFF]">
                   {siteConfig.name}
                 </span>

@@ -38,12 +38,12 @@ export function isExternalBookingConfigured(): boolean {
 export const siteConfig = {
   name: "Vandan Darji",
   wordmark: "VANDAN DARJI",
-  title: "Vandan Darji | Full-Stack Web, SaaS & AI Developer",
+  title: "Vandan Darji | Freelance Software, Systems & SaaS Developer",
   description:
-    "Full-stack engineer & founder of V2 Labs Global helping startups and businesses ship MVPs, custom SaaS, e-commerce stores, and AI products fast.",
-  tagline: "Next.js · Django · AI Integrations",
-  brandHeadline: "Ship production software without agency overhead.",
-  footerTagline: "Full-stack engineering for founders and growing teams.",
+    "Freelance developer Vandan Darji building custom software, business systems, SaaS products, websites, e-commerce & AI solutions for startups and teams.",
+  tagline: "Software · Systems · SaaS · AI",
+  brandHeadline: "Ship custom software and business systems without agency overhead.",
+  footerTagline: "Freelance software, business systems, and SaaS engineering.",
   footerSignOff: "Engineered by Vandan Darji.",
   siteUrl: rawSiteUrl.replace(/\/$/, ""),
   ogImage: "/images/trusted-founders-bg.jpg",
@@ -66,10 +66,10 @@ export const siteConfig = {
   },
   company: {
     name: "V2 Labs Global",
-    roleHero: "Full-Stack Developer & Founder of V2 Labs Global",
+    roleHero: "Freelance Software & Systems Developer · Founder of V2 Labs Global",
     roleAbout:
-      "Full-stack developer and founder of V2 Labs Global, the studio I run for larger projects.",
-    roleLeadership: "Founder & Lead Engineer",
+      "Freelance software & systems developer and founder of V2 Labs Global, the studio I run for larger projects.",
+    roleLeadership: "Founder & Lead Software Engineer",
     url: "https://v2labsglobal.com",
   },
   instagram: {

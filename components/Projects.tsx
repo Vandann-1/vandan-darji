@@ -48,7 +48,7 @@ export function Projects({ showFilters = false, limit }: ProjectsProps) {
               </p>
               <h2
                 id="projects-heading"
-                className="font-heading text-3xl font-extrabold tracking-tight text-[#171717] sm:text-4xl lg:text-5xl leading-[1.1]"
+                className="font-heading text-4xl font-bold tracking-tight text-[#171717] sm:text-[2.75rem] lg:text-[3.5rem] leading-[1.08]"
               >
                 {projectsData.heading}
               </h2>

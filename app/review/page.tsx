@@ -44,7 +44,7 @@ export default function ReviewPage() {
             <span>Back to Home</span>
           </Link>
 
-          <h1 className="mt-4 font-heading text-3xl font-extrabold tracking-tight text-[#171717] sm:text-5xl leading-[1.08]">
+          <h1 className="mt-4 font-heading text-3xl font-bold tracking-tight text-[#171717] sm:text-5xl leading-[1.08]">
             Client Reviews &amp;{" "}
             <span className="bg-[#70A0F5] px-2.5 py-0.5">Feedback.</span>
           </h1>

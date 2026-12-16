@@ -81,10 +81,10 @@ export function FaqSection() {
       <div className="mx-auto max-w-[1340px] px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
         {/* Centered Header matching reference */}
         <MotionReveal>
-          <div className="mx-auto max-w-xl text-center space-y-4">
+          <div className="mx-auto max-w-2xl text-center space-y-4">
             <h2
               id="faq-heading"
-              className="font-heading text-4xl font-bold tracking-[-0.045em] text-[#171717] sm:text-5xl lg:text-[3.5rem] leading-[1.08]"
+              className="font-heading text-[2.5rem] font-bold tracking-[-0.045em] text-[#171717] sm:text-[3.25rem] lg:text-[4.25rem] leading-[1.06]"
             >
               <span>{faqData.headingPrefix} </span>
               <span className="relative inline-block">

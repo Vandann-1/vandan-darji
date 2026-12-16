@@ -12,6 +12,7 @@ import {
   isExternalBookingConfigured,
 } from "@/data/site";
 import { buttonStyles } from "@/components/buttonStyles";
+import { BrandLogo } from "@/components/BrandLogo";
 
 const OVERLAY_LINKS = [
   { label: "Home", href: "/" },
@@ -56,20 +57,19 @@ export function Navbar() {
         <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-5 py-4 md:px-10">
           {/* Left Brand Mark */}
           <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group">
-            <svg
-              width="28"
-              height="24"
-              viewBox="0 0 28 24"
-              fill="none"
-              aria-hidden="true"
-              className="shrink-0 text-[#171717] transition-transform duration-200 group-hover:scale-105"
+            <span
+              id="navbar-brand-lockup"
+              className="inline-flex items-center gap-2.5 sm:gap-3"
             >
-              <path d="M2 4L10 20L15 10L12 4H2Z" fill="currentColor" />
-              <path d="M13 4L18 14L26 4H13Z" fill="#666666" />
-            </svg>
+              <BrandLogo
+                width={28}
+                height={24}
+                className="shrink-0 transition-transform duration-200 group-hover:scale-105"
+              />
 
-            <span className="font-heading text-lg sm:text-xl font-bold tracking-tight text-[#171717]">
-              {siteConfig.name}
+              <span className="font-heading text-lg sm:text-xl font-bold tracking-tight text-[#171717]">
+                {siteConfig.name}
+              </span>
             </span>
 
             <span className="hidden sm:inline mx-0.5 text-[#9CA3AF]">×</span>
@@ -81,35 +81,39 @@ export function Navbar() {
 
           {/* Right Navigation Actions */}
           <div className="flex items-center gap-3">
-            {isExternalBookingConfigured() ? (
-              <a
-                href={getBookingHref()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`hidden md:inline-flex ${buttonStyles.primary}`}
-              >
-                <span
-                  className="text-base font-bold leading-none"
-                  aria-hidden="true"
+            <div className="hidden md:block">
+              {isExternalBookingConfigured() ? (
+                <a
+                  href={getBookingHref()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={buttonStyles.primary}
                 >
-                  ✕
-                </span>
-                <span>Book a 20-min call</span>
-              </a>
-            ) : (
-              <Link
-                href={getBookingHref()}
-                className={`hidden md:inline-flex ${buttonStyles.primary}`}
-              >
-                <span
-                  className="text-base font-bold leading-none"
-                  aria-hidden="true"
+                  <BrandLogo
+                    width={18}
+                    height={16}
+                    primaryColor="#171717"
+                    secondaryColor="#FFFFFF"
+                    className="shrink-0"
+                  />
+                  <span>Book a 20-min call</span>
+                </a>
+              ) : (
+                <Link
+                  href={getBookingHref()}
+                  className={buttonStyles.primary}
                 >
-                  ✕
-                </span>
-                <span>Book a 20-min call</span>
-              </Link>
-            )}
+                  <BrandLogo
+                    width={18}
+                    height={16}
+                    primaryColor="#171717"
+                    secondaryColor="#FFFFFF"
+                    className="shrink-0"
+                  />
+                  <span>Book a 20-min call</span>
+                </Link>
+              )}
+            </div>
 
             <button
               type="button"
@@ -157,17 +161,7 @@ export function Navbar() {
                 onClick={() => setMenuOpen(false)}
                 className="inline-flex items-center gap-2.5 group"
               >
-                <svg
-                  width="26"
-                  height="22"
-                  viewBox="0 0 28 24"
-                  fill="none"
-                  aria-hidden="true"
-                  className="shrink-0 text-[#171717]"
-                >
-                  <path d="M2 4L10 20L15 10L12 4H2Z" fill="currentColor" />
-                  <path d="M13 4L18 14L26 4H13Z" fill="#666666" />
-                </svg>
+                <BrandLogo width={26} height={22} className="shrink-0" />
                 <span className="font-heading text-lg font-bold tracking-tight text-[#171717]">
                   {siteConfig.name}
                 </span>
@@ -204,7 +198,7 @@ export function Navbar() {
                     <Link
                       href={item.href}
                       onClick={() => setMenuOpen(false)}
-                      className={`block font-heading text-4xl sm:text-6xl lg:text-[4.25rem] font-extrabold tracking-[-0.045em] leading-[1.08] transition-colors ${
+                      className={`block font-heading text-4xl sm:text-6xl lg:text-[4.25rem] font-bold tracking-[-0.045em] leading-[1.08] transition-colors ${
                         active
                           ? "text-[#70A0F5]"
                           : "text-[#171717] hover:text-[#70A0F5]"

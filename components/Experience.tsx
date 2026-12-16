@@ -20,7 +20,7 @@ export function Experience() {
             </p>
             <h2
               id="experience-heading"
-              className="font-heading text-3xl font-extrabold tracking-tight text-[#171717] sm:text-4xl lg:text-5xl leading-[1.1]"
+              className="font-heading text-4xl font-bold tracking-tight text-[#171717] sm:text-[2.75rem] lg:text-[3.5rem] leading-[1.08]"
             >
               Building Beyond{" "}
               <span className="bg-[#70A0F5] px-2 py-0.5">Development.</span>
@@ -38,7 +38,7 @@ export function Experience() {
                     <span className="inline-block bg-[#70A0F5] border border-[#171717] px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[#171717]">
                       {featured.role}
                     </span>
-                    <h3 className="mt-3 font-heading text-2xl sm:text-3xl font-extrabold text-[#171717]">
+                    <h3 className="mt-3 font-heading text-2xl sm:text-3xl font-bold text-[#171717]">
                       {featured.organization}
                     </h3>
                   </div>

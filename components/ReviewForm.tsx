@@ -78,7 +78,7 @@ export function ReviewForm({ onSubmitted }: ReviewFormProps) {
       const formData = new FormData();
       formData.append("access_key", WEB3FORMS_ACCESS_KEY);
       formData.append("subject", `New Client Review (${rating}/5) — ${fullName.trim()}`);
-      formData.append("from_name", "Vandan Darji Portfolio Review");
+      formData.append("from_name", "Vandan Darji Client Review");
       formData.append("full_name", fullName.trim());
       formData.append("website_link", websiteLink.trim() || "Not provided");
       formData.append("contact_number", contactNumber.trim());

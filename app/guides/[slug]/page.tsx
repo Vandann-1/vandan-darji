@@ -112,7 +112,7 @@ export default async function GuideDetailPage({
               <span className="text-[#666666]">· Updated {guide.updatedAt}</span>
             </div>
 
-            <h1 className="mt-4 font-heading text-3xl font-extrabold tracking-tight text-[#171717] sm:text-5xl leading-[1.1]">
+            <h1 className="mt-4 font-heading text-3xl font-bold tracking-tight text-[#171717] sm:text-5xl leading-[1.1]">
               {guide.title}
             </h1>
 

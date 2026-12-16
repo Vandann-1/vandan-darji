@@ -4,12 +4,11 @@ import { ArrowUpRight } from "lucide-react";
 import { About } from "@/components/About";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Experience } from "@/components/Experience";
-import { Skills } from "@/components/Skills";
 import { siteConfig } from "@/data/site";
 
-const aboutTitle = "About — Full-Stack Engineer & Founder";
+const aboutTitle = "About — Freelance Software & Systems Developer";
 const aboutDescription =
-  "Meet Vandan Darji, full-stack product engineer and founder of V2 Labs Global. Explore 25+ shipped web, SaaS, e-commerce, and AI builds.";
+  "Meet Vandan Darji, freelance software & systems developer and founder of V2 Labs Global. Explore 25+ shipped custom software, web, SaaS, e-commerce, and AI builds.";
 
 export const metadata: Metadata = {
   title: aboutTitle,
@@ -52,7 +51,7 @@ export default function AboutPage() {
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#666666]">
             BACKGROUND &amp; APPROACH · {siteConfig.location.display.toUpperCase()}
           </p>
-          <h1 className="mt-3 font-heading text-4xl font-extrabold tracking-tight text-[#171717] sm:text-5xl lg:text-6xl leading-[1.08]">
+          <h1 className="mt-3 font-heading text-4xl font-bold tracking-tight text-[#171717] sm:text-5xl lg:text-6xl leading-[1.08]">
             Full-Stack Engineer.{" "}
             <span className="bg-[#DBEAFE] px-2 py-0.5">Founder.</span>{" "}
             Builder.
@@ -88,7 +87,6 @@ export default function AboutPage() {
 
       <About />
       <Experience />
-      <Skills />
     </>
   );
 }

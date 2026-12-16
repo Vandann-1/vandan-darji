@@ -60,7 +60,7 @@ export function Services({ detailed = false }: ServicesProps) {
               </p>
               <h2
                 id="services-heading"
-                className="font-heading text-3xl font-extrabold tracking-tight text-[#FFFFFF] sm:text-4xl lg:text-5xl leading-[1.1]"
+                className="font-heading text-4xl font-bold tracking-tight text-[#FFFFFF] sm:text-[2.75rem] lg:text-[3.5rem] leading-[1.08]"
               >
                 Solutions I Can Help You{" "}
                 <span className="bg-[#70A0F5] px-2.5 py-0.5 text-[#171717]">

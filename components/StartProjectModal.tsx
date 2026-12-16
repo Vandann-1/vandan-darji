@@ -22,9 +22,14 @@ const SERVICE_OPTIONS = [
 interface StartProjectModalProps {
   open: boolean;
   onClose: () => void;
+  initialNote?: string;
 }
 
-export function StartProjectModal({ open, onClose }: StartProjectModalProps) {
+export function StartProjectModal({
+  open,
+  onClose,
+  initialNote,
+}: StartProjectModalProps) {
   const [step, setStep] = useState(1);
   const [fullName, setFullName] = useState("");
   const [brandName, setBrandName] = useState("");
@@ -36,6 +41,12 @@ export function StartProjectModal({ open, onClose }: StartProjectModalProps) {
   const [error, setError] = useState<string | null>(null);
   const [isSending, setIsSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (open && initialNote) {
+      setBusinessDetails(initialNote);
+    }
+  }, [open, initialNote]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -208,11 +219,11 @@ export function StartProjectModal({ open, onClose }: StartProjectModalProps) {
             {/* Header Bar */}
             <div className="flex items-center justify-between gap-4">
               {!submitted ? (
-                <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#2563EB]">
+                <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#2563EB]">
                   STEP {step} OF {TOTAL_STEPS}
                 </span>
               ) : (
-                <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#2563EB]">
+                <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#2563EB]">
                   PROJECT BRIEF SENT
                 </span>
               )}
@@ -240,7 +251,7 @@ export function StartProjectModal({ open, onClose }: StartProjectModalProps) {
                 <div>
                   <h3
                     id="project-wizard-title"
-                    className="font-heading text-2xl sm:text-3xl font-black uppercase tracking-tight text-[#171717] leading-[1.08]"
+                    className="font-heading text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#171717] leading-[1.08]"
                   >
                     {stepMeta.heading}
                   </h3>
@@ -428,7 +439,7 @@ export function StartProjectModal({ open, onClose }: StartProjectModalProps) {
                   <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
                 </div>
                 <div className="space-y-2">
-                  <h3 className="font-heading text-2xl font-extrabold text-[#171717]">
+                  <h3 className="font-heading text-2xl font-bold text-[#171717]">
                     Project brief received.
                   </h3>
                   <p className="text-sm text-[#666666]">

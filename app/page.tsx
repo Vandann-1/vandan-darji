@@ -6,7 +6,7 @@ import { SmarterWayBento } from "@/components/SmarterWayBento";
 import { Services } from "@/components/Services";
 import { TrustedFounders } from "@/components/TrustedFounders";
 import { Experience } from "@/components/Experience";
-import { Skills } from "@/components/Skills";
+import { MaintenancePlans } from "@/components/MaintenancePlans";
 import { FaqSection } from "@/components/FaqSection";
 import { IdeaToLaunch } from "@/components/IdeaToLaunch";
 import { faqData } from "@/data/faq";
@@ -49,7 +49,7 @@ export default function HomePage() {
       <Services />
       <TrustedFounders />
       <Experience />
-      <Skills />
+      <MaintenancePlans />
       <FaqSection />
       <IdeaToLaunch />
     </>

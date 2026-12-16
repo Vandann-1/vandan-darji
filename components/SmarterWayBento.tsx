@@ -4,6 +4,7 @@ import { ArrowRight, Check, CheckCircle2, Zap } from "lucide-react";
 import { projectsData } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 import { buttonStyles } from "@/components/buttonStyles";
+import { BrandLogo } from "./BrandLogo";
 import { MotionReveal } from "./MotionReveal";
 
 export function SmarterWayBento() {
@@ -23,7 +24,7 @@ export function SmarterWayBento() {
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <h2
               id="smarter-way-heading"
-              className="font-heading text-4xl font-bold tracking-[-0.04em] text-[#171717] sm:text-5xl lg:text-[3.5rem] leading-[1.06]"
+              className="font-heading text-[2.5rem] font-bold tracking-[-0.04em] text-[#171717] sm:text-[3.25rem] lg:text-[4rem] leading-[1.06]"
             >
               The{" "}
               <span className="relative inline-block px-2.5 py-0.5 bg-[#70A0F5] text-[#171717]">
@@ -47,8 +48,13 @@ export function SmarterWayBento() {
           <MotionReveal className="lg:col-span-3">
             <div className="flex h-full min-h-[340px] flex-col justify-between rounded-2xl bg-[#191919] p-6 sm:p-7 text-[#FFFFFF]">
               <div>
-                <div className="mb-6 text-lg font-extrabold tracking-tight text-[#FFFFFF]">
-                  ✕
+                <div className="mb-6">
+                  <BrandLogo
+                    width={24}
+                    height={20}
+                    primaryColor="#FFFFFF"
+                    secondaryColor="#8C8C8A"
+                  />
                 </div>
 
                 <ul className="divide-y divide-white/10 text-sm">
@@ -254,7 +260,7 @@ export function SmarterWayBento() {
               </span>
 
               <div className="my-6">
-                <p className="font-heading text-5xl sm:text-6xl font-extrabold tracking-tight text-[#171717]">
+                <p className="font-heading text-5xl sm:text-6xl font-bold tracking-tight text-[#171717]">
                   24<span className="text-[#70A0F5]">h</span>
                 </p>
               </div>
@@ -276,12 +282,17 @@ export function SmarterWayBento() {
           <MotionReveal className="lg:col-span-4" delay={0.15}>
             <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl bg-[#70A0F5] p-6 sm:p-7 text-[#171717]">
               {/* Subtle Corner Watermark */}
-              <span
+              <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-4 -top-6 select-none text-[110px] font-black leading-none text-white/20"
+                className="pointer-events-none absolute -right-4 -top-4 select-none opacity-25"
               >
-                ✕
-              </span>
+                <BrandLogo
+                  width={126}
+                  height={108}
+                  primaryColor="#FFFFFF"
+                  secondaryColor="#DBEAFE"
+                />
+              </div>
 
               <div className="relative z-10 space-y-4">
                 <h3 className="font-heading text-xl sm:text-2xl font-bold leading-snug tracking-tight text-[#171717]">
