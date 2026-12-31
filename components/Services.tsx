@@ -5,6 +5,7 @@ import {
   Workflow,
   ShoppingBag,
   Sparkles,
+  Search,
   ArrowUpRight,
   type LucideIcon,
 } from "lucide-react";
@@ -16,6 +17,7 @@ const iconMap: Record<ServiceIconName, LucideIcon> = {
   workflow: Workflow,
   "shopping-bag": ShoppingBag,
   sparkles: Sparkles,
+  search: Search,
 };
 
 const previewMap: Record<
@@ -37,6 +39,10 @@ const previewMap: Record<
   "ai-intelligent-applications": {
     backImage: "/images/project-ai.svg",
     frontAccent: "bg-[#2563EB] text-[#FFFFFF]",
+  },
+  "google-business-profile-seo": {
+    backImage: "/images/project-seo.svg",
+    frontAccent: "bg-[#70A0F5] text-[#171717]",
   },
 };
 

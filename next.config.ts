@@ -7,6 +7,20 @@ const nextConfig: NextConfig = {
     contentDispositionType: "attachment",
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
+  async redirects() {
+    return [
+      {
+        source: "/guides",
+        destination: "/blogs",
+        permanent: true,
+      },
+      {
+        source: "/guides/:slug",
+        destination: "/blogs/:slug",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

@@ -43,6 +43,8 @@ export const metadata: Metadata = {
     "LangChain RAG developer",
     "startup MVP development",
     "Next.js e-commerce development",
+    "Google Business Profile optimization",
+    "technical and local SEO",
     "freelance software engineer Mumbai India",
     "Vandan Darji",
     "V2 Labs Global",
@@ -141,13 +143,19 @@ const structuredData = {
         "Startup MVP Development",
         "SaaS Architecture",
         "Technical SEO",
+        "Google Business Profile Optimization",
+        "Local SEO",
       ],
       sameAs: [
         siteConfig.company.url,
         ...siteConfig.socialLinks
           .filter(
             (s) =>
-              (s.id === "linkedin" || s.id === "github" || s.id === "instagram") &&
+              (s.id === "upwork" ||
+                s.id === "x" ||
+                s.id === "linkedin" ||
+                s.id === "github" ||
+                s.id === "instagram") &&
               s.href.startsWith("http")
           )
           .map((s) => s.href),
@@ -173,6 +181,7 @@ const structuredData = {
         "Django Backend & API Engineering",
         "E-commerce Development",
         "AI Integration & LLM Workflows",
+        "Google Business Profile Optimization & SEO",
       ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",

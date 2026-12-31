@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/services",
     "/projects",
-    "/guides",
+    "/blogs",
     "/review",
     "/contact",
   ];
@@ -17,16 +17,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticEntries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
-    changeFrequency: route === "" || route === "/guides" ? "weekly" : "monthly",
+    changeFrequency: route === "" || route === "/blogs" ? "weekly" : "monthly",
     priority: route === "" ? 1 : route === "/services" || route === "/projects" ? 0.9 : 0.8,
   }));
 
-  const guideEntries: MetadataRoute.Sitemap = guidesData.map((guide) => ({
-    url: `${baseUrl}/guides/${guide.slug}`,
-    lastModified: new Date(guide.updatedAt),
+  const blogEntries: MetadataRoute.Sitemap = guidesData.map((post) => ({
+    url: `${baseUrl}/blogs/${post.slug}`,
+    lastModified: new Date(post.updatedAt),
     changeFrequency: "monthly",
     priority: 0.75,
   }));
 
-  return [...staticEntries, ...guideEntries];
+  return [...staticEntries, ...blogEntries];
 }

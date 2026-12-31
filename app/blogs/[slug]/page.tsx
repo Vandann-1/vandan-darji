@@ -7,7 +7,7 @@ import { guidesData, getGuideBySlug } from "@/data/guides";
 import { siteConfig } from "@/data/site";
 
 export function generateStaticParams() {
-  return guidesData.map((guide) => ({ slug: guide.slug }));
+  return guidesData.map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({
@@ -16,57 +16,57 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const guide = getGuideBySlug(slug);
-  if (!guide) return {};
+  const post = getGuideBySlug(slug);
+  if (!post) return {};
 
-  const url = `${siteConfig.siteUrl}/guides/${guide.slug}`;
+  const url = `${siteConfig.siteUrl}/blogs/${post.slug}`;
 
   return {
-    title: guide.metaTitle,
-    description: guide.metaDescription,
+    title: post.metaTitle,
+    description: post.metaDescription,
     alternates: {
-      canonical: `/guides/${guide.slug}`,
+      canonical: `/blogs/${post.slug}`,
     },
-    keywords: [guide.primaryKeyword, "Vandan Darji", "V2 Labs Global"],
+    keywords: [post.primaryKeyword, "Vandan Darji", "V2 Labs Global"],
     authors: [{ name: siteConfig.name, url: siteConfig.siteUrl }],
     openGraph: {
       type: "article",
       url,
-      title: `${guide.metaTitle} | ${siteConfig.name}`,
-      description: guide.metaDescription,
-      publishedTime: guide.publishedAt,
-      modifiedTime: guide.updatedAt,
+      title: `${post.metaTitle} | ${siteConfig.name}`,
+      description: post.metaDescription,
+      publishedTime: post.publishedAt,
+      modifiedTime: post.updatedAt,
       authors: [siteConfig.name],
       images: [{ url: siteConfig.ogImage, width: 1376, height: 768 }],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${guide.metaTitle} | ${siteConfig.name}`,
-      description: guide.metaDescription,
+      title: `${post.metaTitle} | ${siteConfig.name}`,
+      description: post.metaDescription,
       images: [siteConfig.ogImage],
     },
   };
 }
 
-export default async function GuideDetailPage({
+export default async function BlogDetailPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const guide = getGuideBySlug(slug);
-  if (!guide) notFound();
+  const post = getGuideBySlug(slug);
+  if (!post) notFound();
 
-  const articleUrl = `${siteConfig.siteUrl}/guides/${guide.slug}`;
+  const articleUrl = `${siteConfig.siteUrl}/blogs/${post.slug}`;
 
   const structuredData = [
     {
       "@context": "https://schema.org",
-      "@type": "Article",
-      headline: guide.title,
-      description: guide.metaDescription,
-      datePublished: guide.publishedAt,
-      dateModified: guide.updatedAt,
+      "@type": "BlogPosting",
+      headline: post.title,
+      description: post.metaDescription,
+      datePublished: post.publishedAt,
+      dateModified: post.updatedAt,
       mainEntityOfPage: articleUrl,
       image: `${siteConfig.siteUrl}${siteConfig.ogImage}`,
       author: { "@id": `${siteConfig.siteUrl}/#person` },
@@ -75,7 +75,7 @@ export default async function GuideDetailPage({
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: guide.faqs.map((faq) => ({
+      mainEntity: post.faqs.map((faq) => ({
         "@type": "Question",
         name: faq.question,
         acceptedAnswer: {
@@ -99,21 +99,21 @@ export default async function GuideDetailPage({
           <div className="mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16">
             <Breadcrumbs
               items={[
-                { label: "Guides", href: "/guides" },
-                { label: guide.title, href: `/guides/${guide.slug}` },
+                { label: "Blogs", href: "/blogs" },
+                { label: post.title, href: `/blogs/${post.slug}` },
               ]}
             />
 
             <div className="flex flex-wrap items-center gap-3 text-xs font-semibold">
               <span className="bg-[#DBEAFE] border border-[#171717] px-2.5 py-1 text-[#171717]">
-                {guide.category}
+                {post.category}
               </span>
-              <span className="font-mono text-[#666666]">{guide.readTime}</span>
-              <span className="text-[#666666]">· Updated {guide.updatedAt}</span>
+              <span className="font-mono text-[#666666]">{post.readTime}</span>
+              <span className="text-[#666666]">· Updated {post.updatedAt}</span>
             </div>
 
             <h1 className="mt-4 font-heading text-3xl font-bold tracking-tight text-[#171717] sm:text-5xl leading-[1.1]">
-              {guide.title}
+              {post.title}
             </h1>
 
             <p className="mt-4 text-sm text-[#666666]">
@@ -145,7 +145,7 @@ export default async function GuideDetailPage({
               QUICK ANSWER
             </p>
             <p className="text-sm sm:text-base leading-relaxed text-[#171717]">
-              {guide.directAnswer}
+              {post.directAnswer}
             </p>
           </div>
 
@@ -158,7 +158,7 @@ export default async function GuideDetailPage({
               ON THIS PAGE
             </p>
             <ul className="mt-3 space-y-2 text-sm font-medium">
-              {guide.sections.map((section) => (
+              {post.sections.map((section) => (
                 <li key={section.id}>
                   <a
                     href={`#${section.id}`}
@@ -170,7 +170,7 @@ export default async function GuideDetailPage({
               ))}
               <li>
                 <a
-                  href="#guide-faq"
+                  href="#blog-faq"
                   className="text-[#171717] hover:text-[#2563EB] underline underline-offset-4"
                 >
                   Frequently Asked Questions
@@ -181,7 +181,7 @@ export default async function GuideDetailPage({
 
           {/* Sections */}
           <div className="space-y-12">
-            {guide.sections.map((section) => (
+            {post.sections.map((section) => (
               <section key={section.id} id={section.id} className="space-y-4">
                 <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#171717]">
                   {section.heading}
@@ -252,12 +252,12 @@ export default async function GuideDetailPage({
           </div>
 
           {/* FAQ Section */}
-          <section id="guide-faq" className="space-y-4 pt-4 border-t border-[#E4E4E2]">
+          <section id="blog-faq" className="space-y-4 pt-4 border-t border-[#E4E4E2]">
             <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#171717]">
               Frequently Asked Questions
             </h2>
             <div className="space-y-4">
-              {guide.faqs.map((faq) => (
+              {post.faqs.map((faq) => (
                 <div
                   key={faq.question}
                   className="border border-[#E4E4E2] bg-[#FFFFFF] p-5 sm:p-6 space-y-2"
@@ -279,7 +279,7 @@ export default async function GuideDetailPage({
               Technical References &amp; Next Steps
             </h2>
             <div className="flex flex-wrap gap-4 text-sm">
-              {guide.externalRefs.map((ref) => (
+              {post.externalRefs.map((ref) => (
                 <a
                   key={ref.url}
                   href={ref.url}
@@ -294,7 +294,7 @@ export default async function GuideDetailPage({
             </div>
             <div className="pt-3 border-t border-[#E4E4E2] flex flex-wrap gap-4 text-sm font-semibold">
               <Link
-                href={`/services#${guide.relatedServiceSlug}`}
+                href={`/services#${post.relatedServiceSlug}`}
                 className="inline-flex items-center gap-1 text-[#171717] underline underline-offset-4 hover:text-[#2563EB]"
               >
                 <span>Explore related service deliverables</span>
@@ -319,11 +319,11 @@ export default async function GuideDetailPage({
 
           <div>
             <Link
-              href="/guides"
+              href="/blogs"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#171717] hover:text-[#2563EB] transition-colors"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              <span>All engineering guides</span>
+              <span>All engineering blogs</span>
             </Link>
           </div>
         </div>

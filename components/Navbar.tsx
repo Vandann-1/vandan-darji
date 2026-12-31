@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Plus, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Phone, Plus, X } from "lucide-react";
 import {
   siteConfig,
   getBookingHref,
@@ -19,9 +19,11 @@ const OVERLAY_LINKS = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Work", href: "/projects" },
-  { label: "Guides", href: "/guides" },
+  { label: "Blogs", href: "/blogs" },
   { label: "Contact", href: "/contact" },
 ];
+
+const MARQUEE_REPEATS = [0, 1, 2, 3];
 
 export function Navbar() {
   const pathname = usePathname();
@@ -53,6 +55,56 @@ export function Navbar() {
 
   return (
     <>
+      {/* Top Announcement Marquee Above Navbar */}
+      <a
+        href={siteConfig.phone.href}
+        aria-label={`Launch Custom AI Agents in 45 Days — Connect on ${siteConfig.phone.display}`}
+        className="group relative z-40 block w-full overflow-hidden border-b border-[#171717]/10 bg-[#70A0F5] text-[#171717] transition-colors hover:bg-[#5A8DEE]"
+      >
+        <div className="relative flex h-9 items-center">
+          <div className="flex w-max items-center gap-10 pr-10 animate-marquee-promo will-change-transform group-hover:[animation-play-state:paused]">
+            {[...MARQUEE_REPEATS, ...MARQUEE_REPEATS].map((item, idx) => (
+              <span
+                key={`top-marquee-${item}-${idx}`}
+                aria-hidden={idx >= MARQUEE_REPEATS.length}
+                className="inline-flex shrink-0 items-center gap-2.5 text-xs sm:text-[13px] font-medium tracking-tight"
+              >
+                <span
+                  className="h-1.5 w-1.5 rounded-full bg-[#FFFFFF] animate-pulse"
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#171717]/80">
+                  45-Day AI Sprint
+                </span>
+                <span className="text-[#171717]/40" aria-hidden="true">
+                  ·
+                </span>
+                <span className="font-semibold text-[#171717]">
+                  Build &amp; Launch Custom AI Agents for Your Business in 45 Days
+                </span>
+                <ArrowRight
+                  className="h-3.5 w-3.5 text-[#171717] transition-transform duration-200 group-hover:translate-x-0.5"
+                  strokeWidth={2.2}
+                  aria-hidden="true"
+                />
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#FFFFFF]/85 px-2.5 py-0.5 text-[11px] font-bold text-[#171717]">
+                  <Phone className="h-3 w-3 text-[#2563EB]" aria-hidden="true" />
+                  <span>{siteConfig.phone.display}</span>
+                </span>
+              </span>
+            ))}
+          </div>
+
+          {/* Right Pinned Connect Arrow Pill */}
+          <div className="pointer-events-none absolute right-0 top-0 bottom-0 flex items-center bg-gradient-to-l from-[#70A0F5] via-[#70A0F5] to-transparent pl-8 pr-3 sm:pr-6 transition-colors group-hover:from-[#5A8DEE] group-hover:via-[#5A8DEE]">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#FFFFFF] px-3 py-1 text-[11px] font-bold text-[#171717] shadow-sm">
+              <span className="hidden sm:inline">Connect</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-[#2563EB]" strokeWidth={2.4} aria-hidden="true" />
+            </span>
+          </div>
+        </div>
+      </a>
+
       <header className="relative z-40 w-full bg-[#F4F4F2]">
         <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-5 py-4 md:px-10">
           {/* Left Brand Mark */}
@@ -242,14 +294,17 @@ export function Navbar() {
                 >
                   V2 Labs Global
                 </a>
-                <a
-                  href={siteConfig.instagram.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#171717] transition-colors"
-                >
-                  Instagram
-                </a>
+                {siteConfig.findMePlatforms.map((platform) => (
+                  <a
+                    key={platform.id}
+                    href={platform.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#171717] transition-colors"
+                  >
+                    {platform.id === "x" ? "X" : platform.label}
+                  </a>
+                ))}
                 <Link
                   href="/review"
                   onClick={() => setMenuOpen(false)}

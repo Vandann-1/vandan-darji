@@ -93,10 +93,10 @@ export default function ProjectsPage() {
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
-              href="/guides"
+              href="/blogs"
               className="inline-flex items-center gap-1 text-[#171717] underline underline-offset-4 hover:text-[#2563EB]"
             >
-              <span>Read architecture deep-dives</span>
+              <span>Read engineering blogs</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

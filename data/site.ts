@@ -4,7 +4,7 @@ export interface NavItem {
 }
 
 export interface SocialLink {
-  id: "linkedin" | "github" | "whatsapp" | "instagram" | "email";
+  id: "upwork" | "x" | "linkedin" | "github" | "whatsapp" | "instagram" | "email";
   label: string;
   /**
    * Set your live profile URL (or mailto:you@domain.com for email).
@@ -12,6 +12,16 @@ export interface SocialLink {
    */
   href: string;
   displayValue: string;
+}
+
+export type FindMePlatformId = "upwork" | "x" | "linkedin" | "instagram";
+
+export interface FindMePlatform {
+  id: FindMePlatformId;
+  label: string;
+  handle: string;
+  description: string;
+  href: string;
 }
 
 const rawSiteUrl =
@@ -90,14 +100,56 @@ export const siteConfig = {
     { label: "About", href: "/about" },
     { label: "Services", href: "/services" },
     { label: "Projects", href: "/projects" },
-    { label: "Guides", href: "/guides" },
+    { label: "Blogs", href: "/blogs" },
     { label: "Contact", href: "/contact" },
   ] satisfies NavItem[],
+  findMePlatforms: [
+    {
+      id: "upwork",
+      label: "Upwork",
+      handle: "Verified Freelancer",
+      description: "Hire directly for fixed-scope or milestone builds.",
+      href: "https://www.upwork.com/freelancers/~019edce7856e2a47b9?mp_source=share",
+    },
+    {
+      id: "x",
+      label: "X (Twitter)",
+      handle: "@Vandann13",
+      description: "Build notes, product launches, and AI engineering.",
+      href: "https://x.com/Vandann13",
+    },
+    {
+      id: "linkedin",
+      label: "LinkedIn",
+      handle: "Vandan Darji",
+      description: "Work history, studio updates, and founder network.",
+      href: "https://www.linkedin.com/in/vandan-darji-130496m/",
+    },
+    {
+      id: "instagram",
+      label: "Instagram",
+      handle: "@vandandarjii04",
+      description: "Behind-the-scenes founder life and project drops.",
+      href: "https://www.instagram.com/vandandarjii04",
+    },
+  ] satisfies FindMePlatform[],
   /**
    * Configurable social & contact details.
    * Empty `href` entries are omitted automatically from rendered link lists.
    */
   socialLinks: [
+    {
+      id: "upwork",
+      label: "Upwork",
+      href: "https://www.upwork.com/freelancers/~019edce7856e2a47b9?mp_source=share",
+      displayValue: "Upwork Profile",
+    },
+    {
+      id: "x",
+      label: "X",
+      href: "https://x.com/Vandann13",
+      displayValue: "@Vandann13",
+    },
     {
       id: "linkedin",
       label: "LinkedIn",

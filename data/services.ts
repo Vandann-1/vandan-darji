@@ -1,4 +1,9 @@
-export type ServiceIconName = "code" | "workflow" | "shopping-bag" | "sparkles";
+export type ServiceIconName =
+  | "code"
+  | "workflow"
+  | "shopping-bag"
+  | "sparkles"
+  | "search";
 
 export interface ServiceItem {
   number: string;
@@ -84,6 +89,28 @@ export const servicesData = {
         "Guardrails, source citations & usage logging",
       ],
       icon: "sparkles",
+    },
+    {
+      number: "05",
+      slug: "google-business-profile-seo",
+      title: "Google Business Profile & SEO",
+      shortDescription:
+        "Google Business Profile setup, local Google Maps ranking, and technical SEO built to turn searches into leads.",
+      extendedDescription:
+        "I set up, verify, and optimize your Google Business Profile alongside technical, on-page, and schema SEO so your business ranks higher on Google Search and Google Maps.",
+      technologies: [
+        "Google Business Profile",
+        "Technical SEO",
+        "Schema.org",
+        "Search Console",
+      ],
+      deliverables: [
+        "Google Business Profile setup, verification & Maps ranking",
+        "Local keyword targeting, citations & review growth workflows",
+        "Technical SEO, Core Web Vitals & Search Console indexing",
+        "Structured data (Schema.org), sitemaps & conversion tracking",
+      ],
+      icon: "search",
     },
   ] satisfies ServiceItem[],
 };

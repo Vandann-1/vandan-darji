@@ -17,7 +17,7 @@ export const faqData = {
       number: "01/",
       question: "What services do you offer?",
       answer:
-        "I build business websites, custom e-commerce storefronts, SaaS platforms, CRM/ERP workflow automation, Flutter mobile apps, and AI-powered applications using Next.js and Django.",
+        "I build business websites, custom e-commerce storefronts, SaaS platforms, CRM/ERP workflow automation, Flutter mobile apps, AI-powered applications, and Google Business Profile & SEO systems using Next.js and Django.",
     },
     {
       number: "02/",

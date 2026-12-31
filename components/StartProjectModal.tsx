@@ -16,7 +16,7 @@ const SERVICE_OPTIONS = [
   "E-Commerce Store",
   "Mobile App (iOS/Android)",
   "UI/UX & Brand Design",
-  "Technical SEO & Growth",
+  "Google Business Profile & SEO",
 ];
 
 interface StartProjectModalProps {

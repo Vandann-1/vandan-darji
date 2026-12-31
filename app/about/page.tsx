@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { About } from "@/components/About";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Experience } from "@/components/Experience";
+import { FindMeOn } from "@/components/FindMeOn";
 import { siteConfig } from "@/data/site";
 
 const aboutTitle = "About — Freelance Software & Systems Developer";
@@ -75,10 +76,10 @@ export default function AboutPage() {
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
-              href="/guides"
+              href="/blogs"
               className="inline-flex items-center gap-1 text-[#171717] underline underline-offset-4 hover:text-[#2563EB]"
             >
-              <span>Read engineering guides</span>
+              <span>Read engineering blogs</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
@@ -87,6 +88,7 @@ export default function AboutPage() {
 
       <About />
       <Experience />
+      <FindMeOn />
     </>
   );
 }

@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { Instagram, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import { siteConfig, getContactEmailHref } from "@/data/site";
 import { BrandLogo } from "./BrandLogo";
+import { PlatformIcon } from "./SocialIcons";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -69,10 +70,10 @@ export function Footer() {
                   Work
                 </Link>
                 <Link
-                  href="/guides"
+                  href="/blogs"
                   className="hover:text-[#FFFFFF] transition-colors"
                 >
-                  Guides
+                  Blogs
                 </Link>
                 <Link
                   href="/contact"
@@ -83,16 +84,22 @@ export function Footer() {
               </nav>
 
               {/* Bottom Social & Contact Row */}
-              <div className="flex flex-wrap items-center justify-center gap-4 px-6 py-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">
-                <a
-                  href={siteConfig.instagram.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Instagram @${siteConfig.instagram.handle}`}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-white/80 transition-colors hover:border-[#70A0F5] hover:text-[#70A0F5]"
-                >
-                  <Instagram className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
+              <div className="flex flex-wrap items-center justify-center gap-3.5 px-6 py-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">
+                <div className="flex items-center gap-2">
+                  {siteConfig.findMePlatforms.map((platform) => (
+                    <a
+                      key={platform.id}
+                      href={platform.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${platform.label} (${platform.handle})`}
+                      title={platform.label}
+                      className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-white/80 transition-colors hover:border-[#70A0F5] hover:text-[#70A0F5]"
+                    >
+                      <PlatformIcon id={platform.id} className="h-3.5 w-3.5" />
+                    </a>
+                  ))}
+                </div>
 
                 <span aria-hidden="true" className="text-white/25">
                   ·

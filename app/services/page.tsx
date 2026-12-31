@@ -9,7 +9,7 @@ import { siteConfig } from "@/data/site";
 
 const servicesTitle = "Custom Software, Systems, SaaS & Web Services";
 const servicesDescription =
-  "Hire freelance software & systems developer Vandan Darji for custom software, business systems, startup MVPs, SaaS CRMs, e-commerce, and AI integrations.";
+  "Hire freelance software & systems developer Vandan Darji for custom software, business systems, startup MVPs, SaaS CRMs, e-commerce, AI integrations, and Google Business Profile & SEO.";
 
 export const metadata: Metadata = {
   title: servicesTitle,
@@ -71,8 +71,9 @@ export default function ServicesPage() {
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#666666] sm:text-lg">
             Production web platforms, custom SaaS CRMs, e-commerce storefronts,
-            and applied AI integrations — engineered directly by Vandan Darji
-            and V2 Labs Global with weekly staging demos.
+            applied AI integrations, and Google Business Profile &amp; SEO —
+            engineered directly by Vandan Darji and V2 Labs Global with weekly
+            staging demos.
           </p>
         </div>
       </section>
@@ -166,10 +167,10 @@ export default function ServicesPage() {
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
-              href="/guides"
+              href="/blogs"
               className="inline-flex items-center gap-1 text-[#171717] underline underline-offset-4 hover:text-[#2563EB]"
             >
-              <span>Read MVP &amp; RAG architecture guides</span>
+              <span>Read MVP &amp; RAG architecture blogs</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link

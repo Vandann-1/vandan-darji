@@ -75,3 +75,7 @@ select:focus-visible {
 .animate-marquee-ltr {
   animation: marquee-ltr 28s linear infinite;
 }
+
+.animate-marquee-promo {
+  animation: marquee-rtl 34s linear infinite;
+}

@@ -9,6 +9,7 @@ import { Experience } from "@/components/Experience";
 import { MaintenancePlans } from "@/components/MaintenancePlans";
 import { FaqSection } from "@/components/FaqSection";
 import { IdeaToLaunch } from "@/components/IdeaToLaunch";
+import { FindMeOn } from "@/components/FindMeOn";
 import { faqData } from "@/data/faq";
 import { siteConfig } from "@/data/site";
 
@@ -52,6 +53,7 @@ export default function HomePage() {
       <MaintenancePlans />
       <FaqSection />
       <IdeaToLaunch />
+      <FindMeOn />
     </>
   );
 }
